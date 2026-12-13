@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Glowriot – Der Wecker mit Aufgaben. Aus erst, wenn du wach bist.</title>
-<meta name="description" content="Glowriot ist ein Wecker mit Aufgaben für das iPhone. Er geht erst aus, wenn du sie gelöst hast. Riot Mode lost sie jeden Morgen neu aus. Kostenlos starten, Pro einmal kaufen. Kein Abo.">
+<title>Upglow – Der Wecker mit Aufgaben. Aus erst, wenn du wach bist.</title>
+<meta name="description" content="Upglow ist ein Wecker mit Aufgaben für das iPhone. Er geht erst aus, wenn du sie gelöst hast. Der Überraschungsmodus lost sie jeden Morgen neu aus. Kostenlos starten, Pro einmal kaufen. Kein Abo.">
 <meta name="theme-color" content="#0A0C13">
 <meta name="color-scheme" content="dark">
 <meta name="referrer" content="no-referrer">
-<meta property="og:title" content="Glowriot – Erst Aufgaben lösen. Dann Ruhe.">
+<meta property="og:title" content="Upglow – Erst Aufgaben lösen. Dann Ruhe.">
 <meta property="og:description" content="Der Wecker mit Aufgaben. Einmal zahlen, kein Abo.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/png" href="img/icon-180.png">
@@ -65,6 +65,9 @@ h3{font-size:1.12rem;line-height:1.3;font-weight:650}
 .lang{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
 .lang button{appearance:none;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:.85rem;font-weight:700;letter-spacing:.04em;min-width:44px;min-height:38px;border-radius:999px;cursor:pointer}
 .lang button[aria-pressed="true"]{background:var(--ink);color:var(--night1)}
+.lang select{appearance:none;-webkit-appearance:none;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%23F4EEE4' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 1.5 6 6l4.5-4.5'/%3E%3C/svg%3E") no-repeat right 12px center/11px;color:var(--ink);font:inherit;font-size:.9rem;font-weight:650;min-height:38px;padding:0 32px 0 14px;border-radius:999px;cursor:pointer;max-width:46vw}
+.lang select:focus-visible{outline:2px solid var(--gold,#FFC56E);outline-offset:2px}
+.lang select option{color:#111;background:#fff}
 @media (max-width:860px){.nav{display:none}.lang{margin-left:auto}}
 
 /* Pills & tags */
@@ -133,9 +136,9 @@ h3{font-size:1.12rem;line-height:1.3;font-weight:650}
 .bar i.on{background:var(--gold)}
 @media (max-width:860px){.steps{grid-template-columns:1fr}}
 
-/* Riot */
-.riot{background:radial-gradient(50% 60% at 85% 20%,rgba(143,102,255,.2),transparent 70%),radial-gradient(40% 50% at 0% 80%,rgba(255,94,142,.14),transparent 70%)}
-.riot-chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px;border-radius:999px;background:var(--spectrum);color:#12081A;font-weight:750;font-size:.86rem;margin-bottom:16px}
+/* Surprise Mode */
+.surprise{background:radial-gradient(50% 60% at 85% 20%,rgba(143,102,255,.2),transparent 70%),radial-gradient(40% 50% at 0% 80%,rgba(255,94,142,.14),transparent 70%)}
+.surprise-chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px;border-radius:999px;background:var(--spectrum);color:#12081A;font-weight:750;font-size:.86rem;margin-bottom:16px}
 .bars{display:inline-flex;align-items:flex-end;gap:2.5px;height:13px}
 .bars i{width:3.5px;border-radius:1.5px;background:currentColor;opacity:.28}
 .bars i:nth-child(1){height:6px}.bars i:nth-child(2){height:9.5px}.bars i:nth-child(3){height:13px}
@@ -255,22 +258,29 @@ td.pro{color:var(--gold);font-weight:650}
 
 <header class="site-header">
   <div class="wrap">
-    <a class="lockup" href="#top" aria-label="Glowriot">
+    <a class="lockup" href="#top" aria-label="Upglow">
       <img src="img/icon-256.webp" width="34" height="34" alt="">
-      <span aria-hidden="true">gl<span class="holo-o"></span>wriot</span>
+      <span aria-hidden="true">upgl<span class="holo-o"></span>w</span>
     </a>
     <nav class="nav" aria-label="Hauptnavigation" data-i18n-attr="aria-label:navMain">
       <ul>
-        <li><a href="#riot" data-i18n="navRiot">Riot Mode</a></li>
+        <li><a href="#surprise" data-i18n="navSurprise">Überraschungsmodus</a></li>
         <li><a href="#aufgaben" data-i18n="navMissions">Aufgaben</a></li>
         <li><a href="#preis" data-i18n="navPrice">Preis</a></li>
         <li><a href="#datenschutz" data-i18n="navPrivacy">Datenschutz</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
     </nav>
-    <div class="lang" role="group" aria-label="Sprache" data-i18n-attr="aria-label:langLabel">
-      <button type="button" data-lang="de" aria-pressed="true" lang="de"><span aria-hidden="true">DE</span><span class="sr-only">Deutsch</span></button>
-      <button type="button" data-lang="en" aria-pressed="false" lang="en"><span aria-hidden="true">EN</span><span class="sr-only">English</span></button>
+    <div class="lang">
+      <select id="lang-select" aria-label="Sprache" data-i18n-attr="aria-label:langLabel">
+        <option value="de" lang="de" selected>Deutsch</option>
+        <option value="en" lang="en">English</option>
+        <option value="es" lang="es">Español</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="ru" lang="ru">Русский</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="zh-Hans" lang="zh-Hans">简体中文</option>
+      </select>
     </div>
   </div>
 </header>
@@ -284,7 +294,7 @@ td.pro{color:var(--gold);font-weight:650}
     <div class="hero-copy">
       <p class="eyebrow" data-i18n="heroEyebrow">Der Wecker mit Aufgaben · für iPhone</p>
       <h1 class="display" id="hero-title" data-i18n="heroTitle">Erst Aufgaben lösen. Dann Ruhe.</h1>
-      <p class="lead" data-i18n="heroLead">Glowriot geht erst aus, wenn du deine Aufgaben gelöst hast: rechnen, Kniebeugen, ein Foto von deinem Kaffee. Bis du fertig bist, bist du wach.</p>
+      <p class="lead" data-i18n="heroLead">Upglow geht erst aus, wenn du deine Aufgaben gelöst hast: rechnen, Kniebeugen, ein Foto von deinem Kaffee. Bis du fertig bist, bist du wach.</p>
       <div class="hero-cta">
         <span class="pill"><span class="dot" aria-hidden="true"></span><span data-i18n="soon">Bald im App Store</span></span>
         <span class="small" data-i18n="heroSub">Kostenlos starten. Pro einmalig 14,99 €.</span>
@@ -299,7 +309,7 @@ td.pro{color:var(--gold);font-weight:650}
       <div class="phone">
         <img src="img/ringing-de.webp" width="640" height="1343" fetchpriority="high"
              data-src-de="img/ringing-de.webp" data-src-en="img/ringing-en.webp" data-i18n-attr="alt:altRinging"
-             alt="Glowriot beim Klingeln um 06:30: „3 Aufgaben, dann Ruhe.“ Darunter Rechnen, Barcode und Kniebeugen, der Knopf „Los geht's“ und Schlummern 5 Minuten, noch 2.">
+             alt="Upglow beim Klingeln um 06:30: „3 Aufgaben, dann Ruhe.“ Darunter Rechnen, Barcode und Kniebeugen, der Knopf „Los geht's“ und Schlummern 5 Minuten, noch 2.">
       </div>
     </figure>
   </div>
@@ -310,13 +320,13 @@ td.pro{color:var(--gold);font-weight:650}
     <div class="section-head">
       <p class="eyebrow" data-i18n="howEyebrow">So läuft dein Morgen</p>
       <h2 class="display" id="how-title" data-i18n="howTitle">Je wacher du bist, desto heller wird es.</h2>
-      <p class="lead" data-i18n="howLead">Du stellst die Regeln am Abend. Am Morgen hält sich Glowriot daran, auch wenn du es dir anders überlegst.</p>
+      <p class="lead" data-i18n="howLead">Du stellst die Regeln am Abend. Am Morgen hält sich Upglow daran, auch wenn du es dir anders überlegst.</p>
     </div>
     <ol class="steps">
       <li><div class="card">
         <span class="time num">22:18</span><span class="when" data-i18n="how1When">Am Abend</span>
         <h3 data-i18n="how1Title">Du wählst deinen Beweis.</h3>
-        <p data-i18n="how1Text">Such dir Aufgaben aus oder lass Riot Mode würfeln. Leg fest, wie oft du schlummern darfst.</p>
+        <p data-i18n="how1Text">Such dir Aufgaben aus oder lass den Überraschungsmodus würfeln. Leg fest, wie oft du schlummern darfst.</p>
         <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
       </div></li>
       <li><div class="card">
@@ -335,30 +345,30 @@ td.pro{color:var(--gold);font-weight:650}
   </div>
 </section>
 
-<section class="section riot" id="riot" aria-labelledby="riot-title">
+<section class="section surprise" id="surprise" aria-labelledby="surprise-title">
   <div class="wrap split">
     <div>
-      <span class="riot-chip">Riot Mode <span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
-      <h2 class="display" id="riot-title" data-i18n="riotTitle">Jeden Morgen eine neue Challenge.</h2>
-      <p class="lead" style="margin-top:18px" data-i18n="riotLead">Lass den Wecker entscheiden. Riot Mode zieht beim Klingeln zufällig aus den Aufgaben, die du erlaubst. Was drankommt, siehst du erst, wenn es klingelt.</p>
+      <span class="surprise-chip"><span data-i18n="navSurprise">Überraschungsmodus</span> <span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+      <h2 class="display" id="surprise-title" data-i18n="surpriseTitle">Jeden Morgen eine neue Challenge.</h2>
+      <p class="lead" style="margin-top:18px" data-i18n="surpriseLead">Lass den Wecker entscheiden. Der Überraschungsmodus zieht beim Klingeln zufällig aus den Aufgaben, die du erlaubst. Was drankommt, siehst du erst, wenn es klingelt.</p>
       <ul class="levels">
         <li><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
           <span><strong data-i18n="lvl1">Sanft</strong><span class="d" data-i18n="lvl1d">1 leichte Aufgabe</span></span>
           <span class="tag free" data-i18n="tagFree">Gratis</span></li>
         <li><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
-          <span><strong>Normal</strong><span class="d" data-i18n="lvl2d">2 Aufgaben, mittel</span></span>
+          <span><strong data-i18n="lvl2">Normal</strong><span class="d" data-i18n="lvl2d">2 Aufgaben, mittel</span></span>
           <span class="tag pro">Pro</span></li>
         <li><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
-          <span><strong>Riot</strong><span class="d" data-i18n="lvl3d">3 Aufgaben, die härteren Varianten</span></span>
+          <span><strong data-i18n="lvl3">Wild</strong><span class="d" data-i18n="lvl3d">3 Aufgaben, die härteren Varianten</span></span>
           <span class="tag pro">Pro</span></li>
       </ul>
-      <p class="note" data-i18n="riotNote">Gezogen wird nur, was du erlaubt und eingerichtet hast. Nie die Aufgaben von gestern.</p>
+      <p class="note" data-i18n="surpriseNote">Gezogen wird nur, was du erlaubt und eingerichtet hast. Nie die Aufgaben von gestern.</p>
     </div>
     <figure class="visual">
       <div class="phone">
-        <img src="img/riot-de.webp" width="640" height="1343" loading="lazy" decoding="async"
-             data-src-de="img/riot-de.webp" data-src-en="img/riot-en.webp" data-i18n-attr="alt:altRiot"
-             alt="Riot Mode um 07:15: „Heute dran:“ mit drei gezogenen Karten: 24 Kniebeugen, Laut vorlesen, Kaffee-Foto.">
+        <img src="img/surprise-de.webp" width="640" height="1343" loading="lazy" decoding="async"
+             data-src-de="img/surprise-de.webp" data-src-en="img/surprise-en.webp" data-i18n-attr="alt:altSurprise"
+             alt="Überraschungsmodus um 07:15: „Heute dran:“ mit drei gezogenen Karten: 24 Kniebeugen, Laut vorlesen, Kaffee-Foto.">
       </div>
     </figure>
   </div>
@@ -369,7 +379,7 @@ td.pro{color:var(--gold);font-weight:650}
     <div class="section-head">
       <p class="eyebrow" data-i18n="misEyebrow">19 Aufgaben</p>
       <h2 class="display" id="missions-title" data-i18n="misTitle">Für Kopf &amp; Körper.</h2>
-      <p class="lead" data-i18n="misLead">Sieben Aufgaben sind kostenlos, ohne Zeitlimit. Glowriot Pro schaltet alle 19 frei.</p>
+      <p class="lead" data-i18n="misLead">Sieben Aufgaben sind kostenlos, ohne Zeitlimit. Upglow Pro schaltet alle 19 frei.</p>
     </div>
     <div class="groups">
       <div class="card group">
@@ -414,7 +424,7 @@ td.pro{color:var(--gold);font-weight:650}
       <div class="card"><span class="tag free" data-i18n="tagFree">Gratis</span><p data-i18n="legFree">1 Aufgabe pro Wecker. Die ersten 3 Morgen ist alles freigeschaltet, damit du alles ausprobieren kannst.</p></div>
       <div class="card"><span class="tag pro">Pro</span><p data-i18n="legPro">Bis zu 3 Aufgaben pro Wecker, in deiner Reihenfolge. Zum Beispiel: rechnen, Barcode im Bad scannen, 15 Kniebeugen.</p></div>
     </div>
-    <p class="note" data-i18n="misSafe">Und wenn es wirklich nicht geht? Für echte Notfälle gibt es ein <a href="#faq-notfall">Notfall-Aus</a>. Du kommst immer raus, nur nicht bequem.</p>
+    <p class="note" data-i18n="misSafe">Und wenn es wirklich nicht geht? Für echte Notfälle gibt es ein <a href="#faq-notfall">Notfall-Aus</a>. Einen Ausweg gibt es immer.</p>
   </div>
 </section>
 
@@ -467,7 +477,7 @@ td.pro{color:var(--gold);font-weight:650}
 <section class="section" id="preis" aria-labelledby="price-title">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Glowriot Pro</p>
+      <p class="eyebrow">Upglow Pro</p>
       <h2 class="display" id="price-title" data-i18n="prTitle">Einmal zahlen. Kein Abo.</h2>
       <p class="lead" data-i18n="prLead">Kostenlos starten. Pro einmalig 14,99 €.</p>
     </div>
@@ -485,7 +495,7 @@ td.pro{color:var(--gold);font-weight:650}
       </div>
       <div class="card table-wrap" tabindex="0" role="region" aria-labelledby="tbl-cap">
         <table>
-          <caption id="tbl-cap" data-i18n="tCap">Kostenlos und Glowriot Pro im Vergleich</caption>
+          <caption id="tbl-cap" data-i18n="tCap">Kostenlos und Upglow Pro im Vergleich</caption>
           <thead><tr><td></td><th scope="col" data-i18n="tFree">Gratis</th><th scope="col" class="pro">Pro</th></tr></thead>
           <tbody>
             <tr><th scope="row" data-i18n="t1">Wecker</th><td data-i18n="t1a">beliebig viele</td><td class="pro" data-i18n="t1a">beliebig viele</td></tr>
@@ -493,8 +503,8 @@ td.pro{color:var(--gold);font-weight:650}
             <tr><th scope="row" data-i18n="t3">Schlummer-Grenzen</th><td data-i18n="yes">Ja</td><td class="pro" data-i18n="yes">Ja</td></tr>
             <tr><th scope="row" data-i18n="t4">Aufgaben</th><td data-i18n="t4a">7</td><td class="pro" data-i18n="t4b">alle 19</td></tr>
             <tr><th scope="row" data-i18n="t5">Aufgaben pro Wecker</th><td>1</td><td class="pro" data-i18n="t5b">bis zu 3</td></tr>
-            <tr><th scope="row">Riot Mode</th><td data-i18n="lvl1">Sanft</td><td class="pro" data-i18n="t6b">Sanft, Normal, Riot</td></tr>
-            <tr><th scope="row">Apple Watch</th><td data-i18n="t7a">nächster Wecker</td><td class="pro" data-i18n="t7b">+ Riot-Vorschau und Fortschritt</td></tr>
+            <tr><th scope="row" data-i18n="t6">Überraschungs&shy;modus</th><td data-i18n="lvl1">Sanft</td><td class="pro" data-i18n="t6b">Sanft, Normal, Wild</td></tr>
+            <tr><th scope="row">Apple Watch</th><td data-i18n="t7a">nächster Wecker</td><td class="pro" data-i18n="t7b">+ Überraschungs-Vorschau und Fortschritt</td></tr>
             <tr><th scope="row" data-i18n="t8">Preis</th><td data-i18n="t8a">0 €</td><td class="pro" data-i18n="t8b">14,99 € einmalig</td></tr>
           </tbody>
         </table>
@@ -508,7 +518,7 @@ td.pro{color:var(--gold);font-weight:650}
     <div class="section-head">
       <p class="eyebrow" data-i18n="pvEyebrow">Privat</p>
       <h2 class="display" id="priv-title" data-i18n="pvTitle">Kein Konto. Kein Tracking.</h2>
-      <p class="lead" data-i18n="pvLead">Ein Wecker muss nicht wissen, wer du bist. Glowriot fragt nicht danach.</p>
+      <p class="lead" data-i18n="pvLead">Ein Wecker muss nicht wissen, wer du bist. Upglow fragt nicht danach.</p>
     </div>
     <div class="trio">
       <div class="card">
@@ -539,7 +549,7 @@ td.pro{color:var(--gold);font-weight:650}
       <p class="lead" style="margin-top:18px" data-i18n="wLead">Die Watch-App ist eine einfache Begleit-App. Sie zeigt, wann es morgen klingelt. Gelöst werden die Aufgaben am iPhone.</p>
       <ul class="wlist">
         <li><span data-i18n="w1">Nächster Wecker auf einen Blick</span><span class="tag free" data-i18n="tagFree">Gratis</span></li>
-        <li><span data-i18n="w2">Riot-Vorschau und Fortschritt am Morgen</span><span class="tag pro">Pro</span></li>
+        <li><span data-i18n="w2">Überraschungs-Vorschau und Fortschritt am Morgen</span><span class="tag pro">Pro</span></li>
       </ul>
     </div>
     <div class="visual">
@@ -568,8 +578,8 @@ td.pro{color:var(--gold);font-weight:650}
     </div>
     <div class="faq">
       <details>
-        <summary data-i18n="q1">Klingelt Glowriot auch, wenn mein iPhone stumm ist?</summary>
-        <p data-i18n="a1">Ja. Glowriot nutzt die Wecker-Funktion von iOS (AlarmKit). Er klingelt auch, wenn dein iPhone stumm ist oder ein Fokus läuft.</p>
+        <summary data-i18n="q1">Klingelt Upglow auch, wenn mein iPhone stumm ist?</summary>
+        <p data-i18n="a1">Ja. Upglow nutzt die Wecker-Funktion von iOS (AlarmKit). Er klingelt auch, wenn dein iPhone stumm ist oder ein Fokus läuft.</p>
       </details>
       <details>
         <summary data-i18n="q2">Was passiert, wenn ich die App einfach verlasse?</summary>
@@ -577,15 +587,15 @@ td.pro{color:var(--gold);font-weight:650}
       </details>
       <details id="faq-notfall">
         <summary data-i18n="q3">Gibt es ein Notfall-Aus, wenn ich wirklich nicht kann?</summary>
-        <p data-i18n="a3">Ja. Bist du krank oder verletzt, oder eine Erkennung klappt nicht, beendest du den Wecker mit dem Notfall-Aus: Knopf gedrückt halten und einen kurzen Satz abtippen. Das ist absichtlich unbequem und zählt nicht als geschaffter Morgen. Ausschalten kannst du ihn immer. Bequem weiterschlafen nicht.</p>
+        <p data-i18n="a3">Ja. Bist du krank oder verletzt, oder eine Erkennung klappt nicht, beendest du den Wecker mit dem Notfall-Aus: Knopf gedrückt halten und einen kurzen Satz abtippen. Das dauert absichtlich einen Moment und zählt nicht als geschaffter Morgen. So bleibt Upglow streng, aber fair.</p>
       </details>
       <details>
-        <summary data-i18n="q4">Was kostet Glowriot?</summary>
-        <p data-i18n="a4">Der Download ist kostenlos, und die kostenlose Version hat kein Zeitlimit. Glowriot Pro kostet einmalig 14,99 € (Launchpreis bis 7. Februar 2027, danach 19,99 €). Es gibt kein Abo.</p>
+        <summary data-i18n="q4">Was kostet Upglow?</summary>
+        <p data-i18n="a4">Der Download ist kostenlos, und die kostenlose Version hat kein Zeitlimit. Upglow Pro kostet einmalig 14,99 € (Launchpreis bis 7. Februar 2027, danach 19,99 €). Es gibt kein Abo.</p>
       </details>
       <details>
         <summary data-i18n="q5">Was ist in der kostenlosen Version drin?</summary>
-        <p data-i18n="a5">Beliebig viele Wecker, Schlummer-Grenzen, 7 Aufgaben (Rechnen, Gedächtnis, Abtippen, Farbwort-Test, Schiebepuzzle, Schütteln, Schritte), 1 Aufgabe pro Wecker und Riot Mode in der Stufe Sanft. Die ersten 3 Morgen ist außerdem alles freigeschaltet.</p>
+        <p data-i18n="a5">Beliebig viele Wecker, Schlummer-Grenzen, 7 Aufgaben (Rechnen, Gedächtnis, Abtippen, Farbwort-Test, Schiebepuzzle, Schütteln, Schritte), 1 Aufgabe pro Wecker und der Überraschungsmodus in der Stufe Sanft. Die ersten 3 Morgen ist außerdem alles freigeschaltet.</p>
       </details>
       <details>
         <summary data-i18n="q6">Werden meine Fotos gespeichert oder hochgeladen?</summary>
@@ -593,11 +603,11 @@ td.pro{color:var(--gold);font-weight:650}
       </details>
       <details>
         <summary data-i18n="q7">Was kann die Apple Watch?</summary>
-        <p data-i18n="a7">Sie zeigt deinen nächsten Wecker. Mit Pro auch die Riot-Vorschau und deinen Fortschritt am Morgen. Die Aufgaben löst du am iPhone, und der Wecker selbst klingelt dort.</p>
+        <p data-i18n="a7">Sie zeigt deinen nächsten Wecker. Mit Pro auch die Überraschungs-Vorschau und deinen Fortschritt am Morgen. Die Aufgaben löst du am iPhone, und der Wecker selbst klingelt dort.</p>
       </details>
       <details>
         <summary data-i18n="q8">Was brauche ich dafür?</summary>
-        <p data-i18n="a8">Ein iPhone mit iOS 26 oder neuer. Die App gibt es auf Deutsch und Englisch.</p>
+        <p data-i18n="a8">Ein iPhone mit iOS 26 oder neuer. Die App gibt es auf Deutsch, Englisch, Spanisch, Französisch, Russisch, Japanisch und Chinesisch (vereinfacht).</p>
       </details>
     </div>
   </div>
@@ -607,8 +617,8 @@ td.pro{color:var(--gold);font-weight:650}
   <div class="ember" aria-hidden="true"></div>
   <div class="horizon" aria-hidden="true"></div>
   <div class="wrap">
-    <img src="img/icon-256.webp" width="96" height="96" loading="lazy" alt="Glowriot App-Icon: ein schillernder Wecker mit Häkchen" data-i18n-attr="alt:altIcon">
-    <p class="eyebrow" style="margin-bottom:14px">Soft glow. Riot mornings.</p>
+    <img src="img/icon-256.webp" width="96" height="96" loading="lazy" alt="Upglow App-Icon: ein schillernder Wecker mit Häkchen" data-i18n-attr="alt:altIcon">
+    <p class="eyebrow" style="margin-bottom:14px">Get up. Glow up.</p>
     <h2 class="display" id="cta-title" data-i18n="ctaTitle">Morgen stehst du auf.</h2>
     <p class="lead" data-i18n="ctaLead">3 Morgen alles testen, dauerhaft kostenlos nutzen oder Pro einmalig freischalten. Kein Abo.</p>
     <span class="pill"><span class="dot" aria-hidden="true"></span><span data-i18n="soon">Bald im App Store</span></span>
@@ -631,43 +641,43 @@ td.pro{color:var(--gold);font-weight:650}
         <li><a href="#top" data-i18n="toTop">Nach oben</a></li>
       </ul>
     </nav>
-    <p class="legal" data-i18n="legal">Glowriot by softriot studios. Apple, iPhone, Apple Watch und App Store sind Marken von Apple Inc.</p>
+    <p class="legal" data-i18n="legal">Upglow by softriot studios. Apple, iPhone, Apple Watch und App Store sind Marken von Apple Inc.</p>
   </div>
 </footer>
 
 <script>
 (function () {
   var en = {
-    _title: "Glowriot – The alarm clock with missions. Only stops once you're awake.",
-    _desc: "Glowriot is an alarm clock with missions for iPhone. It only stops once you've solved them. Riot Mode draws new ones every morning. Start free, buy Pro once. No subscription.",
+    _title: "Upglow – The alarm clock with missions. Only stops once you're awake.",
+    _desc: "Upglow is an alarm clock with missions for iPhone. It only stops once you've solved them. Surprise Mode draws new ones every morning. Start free, buy Pro once. No subscription.",
     skip: "Skip to content", navMain: "Main navigation", navFoot: "Footer", langLabel: "Language",
-    navRiot: "Riot Mode", navMissions: "Missions", navPrice: "Pricing", navPrivacy: "Privacy",
+    navSurprise: "Surprise Mode", navMissions: "Missions", navPrice: "Pricing", navPrivacy: "Privacy",
     heroEyebrow: "The alarm clock with missions · for iPhone",
     heroTitle: "Solve your missions. Then silence.",
-    heroLead: "Glowriot only stops once you've solved your missions: some math, a set of squats, a photo of your coffee. By the time you're done, you're awake.",
+    heroLead: "Upglow only stops once you've solved your missions: some math, a set of squats, a photo of your coffee. By the time you're done, you're awake.",
     soon: "Coming soon to the App Store", heroSub: "Start free. Pro is a one-time €14.99.",
     fact1: "Rings even on silent", fact2: "19 missions", fact3: "No account, no subscription",
-    altRinging: "Glowriot ringing at 06:30: “3 missions, then silence.” Below it math, barcode and squats, the button “Start waking up” and snooze 5 min, 2 left.",
+    altRinging: "Upglow ringing at 06:30: “3 missions, then silence.” Below it math, barcode and squats, the button “Start waking up” and snooze 5 min, 2 left.",
     howEyebrow: "How your morning goes",
     howTitle: "The more awake you are, the brighter it gets.",
-    howLead: "You set the rules the night before. In the morning Glowriot sticks to them, even if you change your mind.",
-    how1When: "The night before", how1Title: "You pick your proof.", how1Text: "Choose your missions or let Riot Mode roll the dice. Decide how often you may snooze.",
+    howLead: "You set the rules the night before. In the morning Upglow sticks to them, even if you change your mind.",
+    how1When: "The night before", how1Title: "You pick your proof.", how1Text: "Choose your missions or let Surprise Mode roll the dice. Decide how often you may snooze.",
     how2When: "It rings", how2Title: "Missions, not a swipe.", how2Text: "Even on silent and in a Focus. Every solved mission raises the horizon. Leave the app and it comes back.",
     how3When: "Solved", how3Title: "Silence, at once.", how3Text: "With the last correct answer the sound stops and your screen turns to daylight. Good morning.",
-    riotTitle: "A new challenge every morning.",
-    riotLead: "Let the alarm decide. When it rings, Riot Mode draws at random from the missions you allow. You only find out what's in it when it rings.",
-    lvl1: "Soft", lvl1d: "1 easy mission", lvl2d: "2 missions, medium", lvl3d: "3 missions, the harder versions",
+    surpriseTitle: "A new challenge every morning.",
+    surpriseLead: "Let the alarm decide. When it rings, Surprise Mode draws at random from the missions you allow. You only find out what's in it when it rings.",
+    lvl1: "Gentle", lvl1d: "1 easy mission", lvl2: "Normal", lvl3: "Wild", lvl2d: "2 missions, medium", lvl3d: "3 missions, the harder versions",
     tagFree: "Free",
-    riotNote: "It only draws what you've allowed and set up. Never yesterday's missions.",
-    altRiot: "Riot Mode at 07:15: “Today you'll…” with three drawn cards: 24 squats, read aloud, coffee photo.",
+    surpriseNote: "It only draws what you've allowed and set up. Never yesterday's missions.",
+    altSurprise: "Surprise Mode at 07:15: “Today you'll…” with three drawn cards: 24 squats, read aloud, coffee photo.",
     misEyebrow: "19 missions", misTitle: "For mind &amp; body.",
-    misLead: "Seven missions are free, with no time limit. Glowriot Pro unlocks all 19.",
+    misLead: "Seven missions are free, with no time limit. Upglow Pro unlocks all 19.",
     g1: "Mind", g1c: "6 missions", g2: "Movement", g2c: "5 missions · body tracking counts for you", g3: "Photo &amp; scan", g3c: "8 missions · camera only",
     m1: "Math", m2: "Memory", m3: "Typing", m4: "Color word test", m5: "Sliding puzzle", m6: "Read aloud",
     m7: "Shake", m8: "Walk steps", m9: "Squats or jumping jacks", m10: "Stretching", m11: "Dancing",
     m12: "Coffee", m13: "Glass of water", m14: "Breakfast", m15: "View outside", m16: "Made bed", m17: "Brushing teeth", m18: "Lights on", m19: "Your registered barcode",
     legFree: "1 mission per alarm. Your first 3 mornings have everything unlocked, so you can try it all.",
-    misSafe: "And if you really can't? For real emergencies there is an <a href=\"#faq-notfall\">emergency stop</a>. You can always get out, just not comfortably.",
+    misSafe: "And if you really can't? For real emergencies there is an <a href=\"#faq-notfall\">emergency stop</a>. There is always a way out.",
     legPro: "Up to 3 missions per alarm, in your own order. For example: math, scan a barcode in the bathroom, 15 squats.",
     snEyebrow: "Fair snooze", snTitle: "Snooze, with limits.",
     snLead: "Five more minutes is fine. Two hours isn't. You decide the night before, while you're still thinking straight.",
@@ -683,71 +693,491 @@ td.pro{color:var(--gold);font-weight:650}
     prLead: "Start free. Pro is a one-time €14.99.",
     prPrice: "€14.99", prOnce: "Once. Forever.", prLaunch: "Launch price until 7 February 2027, then €19.99.",
     pr1: "Try it first: your first 3 mornings have everything unlocked.", pr2: "Family Sharing included.", pr3: "No ads, in any version.",
-    tCap: "Free and Glowriot Pro compared", tFree: "Free", yes: "Yes",
+    tCap: "Free and Upglow Pro compared", tFree: "Free", yes: "Yes",
     t1: "Alarms", t1a: "unlimited", t2: "Rings on silent and in a Focus", t3: "Snooze limits",
-    t4: "Missions", t4a: "7", t4b: "all 19", t5: "Missions per alarm", t5b: "up to 3", t6b: "Soft, Normal, Riot",
-    t7a: "next alarm", t7b: "+ Riot preview and progress", t8: "Price", t8a: "€0", t8b: "€14.99 once",
+    t4: "Missions", t4a: "7", t4b: "all 19", t5: "Missions per alarm", t5b: "up to 3", t6: "Surprise Mode", t6b: "Gentle, Normal, Wild",
+    t7a: "next alarm", t7b: "+ surprise preview and progress", t8: "Price", t8a: "€0", t8b: "€14.99 once",
     pvEyebrow: "Private", pvTitle: "No account. No tracking.",
-    pvLead: "An alarm clock doesn't need to know who you are. Glowriot doesn't ask.",
+    pvLead: "An alarm clock doesn't need to know who you are. Upglow doesn't ask.",
     pv1: "No account", pv1t: "No sign-up, no email address. Install it, set an alarm, done.",
     pv2: "No tracking, no ads", pv2t: "No analytics services, no ad networks. This page doesn't load anything from third-party servers either.",
     pv3: "Checked on your iPhone", pv3t: "Photos, movement and speech are checked on the device. Photos come only from the camera and are never saved or uploaded.",
     pvLink: "Read the privacy policy",
     wEyebrow: "Apple Watch · companion app", wTitle: "Your next alarm, on your wrist.",
     wLead: "The Watch app is a basic companion. It shows when tomorrow's alarm rings. Missions are solved on your iPhone.",
-    w1: "Your next alarm at a glance", w2: "Riot preview and your progress in the morning",
+    w1: "Your next alarm at a glance", w2: "Surprise preview and your progress in the morning",
     altWatch: "Sketch of the Watch app: tomorrow, 06:30, Work, three mission icons.", wTomorrow: "Tomorrow", wWork: "Work",
     faqTitle: "Good to know.",
-    q1: "Does Glowriot ring when my iPhone is on silent?",
-    a1: "Yes. Glowriot uses the iOS alarm system (AlarmKit), so it rings even when your iPhone is on silent or a Focus is on.",
+    q1: "Does Upglow ring when my iPhone is on silent?",
+    a1: "Yes. Upglow uses the iOS alarm system (AlarmKit), so it rings even when your iPhone is on silent or a Focus is on.",
     q2: "What happens if I just leave the app?",
     a2: "Leave the app and it comes back. It's only quiet once your missions are solved.",
     q3: "Is there an emergency stop if I really can't?",
-    a3: "Yes. If you're ill or hurt, or a detection just won't work, you end the alarm with the emergency stop: hold the button, then type out a short sentence. It's awkward on purpose and doesn't count as a morning you made it. You can always switch it off. You just can't comfortably keep sleeping.",
-    q4: "What does Glowriot cost?",
-    a4: "The download is free, and the free version has no time limit. Glowriot Pro is a one-time €14.99 (launch price until 7 February 2027, then €19.99). There is no subscription.",
+    a3: "Yes. If you're ill or hurt, or a detection just won't work, you end the alarm with the emergency stop: hold the button, then type out a short sentence. It takes a moment on purpose and doesn't count as a morning you made it. That keeps Upglow strict but fair.",
+    q4: "What does Upglow cost?",
+    a4: "The download is free, and the free version has no time limit. Upglow Pro is a one-time €14.99 (launch price until 7 February 2027, then €19.99). There is no subscription.",
     q5: "What's in the free version?",
-    a5: "Unlimited alarms, snooze limits, 7 missions (math, memory, typing, color word, sliding puzzle, shake, steps), 1 mission per alarm and Riot Mode on Soft. Your first 3 mornings also have everything unlocked.",
+    a5: "Unlimited alarms, snooze limits, 7 missions (math, memory, typing, color word, sliding puzzle, shake, steps), 1 mission per alarm and Surprise Mode on Gentle. Your first 3 mornings also have everything unlocked.",
     q6: "Are my photos saved or uploaded?",
     a6: "No. Photos come only from the camera, are checked on your iPhone and are never saved or uploaded.",
     q7: "What does the Apple Watch do?",
-    a7: "It shows your next alarm. With Pro, it also shows the Riot preview and your progress in the morning. You solve missions on your iPhone, and the alarm itself rings there.",
+    a7: "It shows your next alarm. With Pro, it also shows the surprise preview and your progress in the morning. You solve missions on your iPhone, and the alarm itself rings there.",
     q8: "What do I need?",
-    a8: "An iPhone with iOS 26 or later. The app is available in German and English.",
-    altIcon: "Glowriot app icon: an iridescent alarm clock with a checkmark",
+    a8: "An iPhone with iOS 26 or later. The app is available in English, German, Spanish, French, Russian, Japanese and Simplified Chinese.",
+    altIcon: "Upglow app icon: an iridescent alarm clock with a checkmark",
     ctaTitle: "Tomorrow, you get up.", ctaLead: "Try everything for 3 mornings, then keep using it free or unlock Pro once. No subscription.",
     footPrivacy: "Privacy", footImprint: "Legal notice", toTop: "Back to top",
-    legal: "Glowriot by softriot studios. Apple, iPhone, Apple Watch and App Store are trademarks of Apple Inc."
+    legal: "Upglow by softriot studios. Apple, iPhone, Apple Watch and App Store are trademarks of Apple Inc."
   };
+  // Brand name for the five newer languages, in one place.
+  var BRAND = "Upglow";
+  // Spanish, French, Russian, Japanese, Chinese (Simplified). "{b}" is replaced by BRAND below.
+  var more = {
+  es: {
+    _title: "{b} – El despertador con misiones. Se apaga cuando estás en pie.",
+    _desc: "{b} es un despertador con misiones para iPhone. Solo se apaga cuando las resuelves. El Modo Sorpresa sortea misiones nuevas cada mañana. Empieza gratis y compra Pro una sola vez. Sin suscripción.",
+    skip: "Ir al contenido", navMain: "Navegación principal", navFoot: "Pie de página", langLabel: "Idioma",
+    navSurprise: "Modo Sorpresa", navMissions: "Misiones", navPrice: "Precio", navPrivacy: "Privacidad",
+    heroEyebrow: "El despertador con misiones · para iPhone",
+    heroTitle: "Primero tus misiones. Después, silencio.",
+    heroLead: "{b} solo se apaga cuando resuelves tus misiones: unas operaciones, unas sentadillas, una foto de tu café. Cuando terminas, ya estás despierto.",
+    soon: "Próximamente en el App Store", heroSub: "Empieza gratis. Pro, pago único de 14,99 €.",
+    fact1: "Suena también en silencio", fact2: "19 misiones", fact3: "Sin cuenta, sin suscripción",
+    altRinging: "{b} sonando a las 06:30: «3 misiones y, después, silencio». Debajo, cálculo, código de barras y sentadillas, el botón para empezar a despertar y posponer 5 min, quedan 2.",
+    howEyebrow: "Así va tu mañana",
+    howTitle: "Cuanto más despierto estás, más luz hay.",
+    howLead: "Tú pones las reglas la noche anterior. Por la mañana, {b} las cumple, aunque cambies de opinión.",
+    how1When: "La noche anterior", how1Title: "Eliges tu prueba.", how1Text: "Elige tus misiones o deja que el Modo Sorpresa tire los dados. Decide cuántas veces puedes posponer.",
+    how2When: "Suena", how2Title: "Misiones en vez de deslizar.", how2Text: "También en silencio y con un modo de concentración. Con cada misión resuelta sube el horizonte. Si sales de la app, vuelve a sonar.",
+    how3When: "Resuelto", how3Title: "Silencio al instante.", how3Text: "Con la última respuesta correcta el sonido se apaga y la pantalla se llena de luz. Buenos días.",
+    surpriseTitle: "Cada mañana, un reto nuevo.",
+    surpriseLead: "Deja que decida el despertador. Cuando suena, el Modo Sorpresa sortea entre las misiones que tú permites. Solo descubres qué te toca cuando suena.",
+    lvl1: "Suave", lvl2: "Normal", lvl3: "Salvaje", lvl1d: "1 misión fácil", lvl2d: "2 misiones, nivel medio", lvl3d: "3 misiones, las versiones más exigentes",
+    tagFree: "Gratis",
+    surpriseNote: "Solo se sortea lo que has permitido y configurado. Nunca las misiones de ayer.",
+    altSurprise: "Modo Sorpresa a las 07:15 con tres cartas sorteadas: 24 sentadillas, leer en voz alta, foto del café.",
+    misEyebrow: "19 misiones", misTitle: "Para mente y cuerpo.",
+    misLead: "Siete misiones son gratis, sin límite de tiempo. {b} Pro desbloquea las 19.",
+    g1: "Mente", g1c: "6 misiones", g2: "Movimiento", g2c: "5 misiones · el seguimiento corporal cuenta por ti", g3: "Foto y escáner", g3c: "8 misiones · solo desde la cámara",
+    m1: "Cálculo", m2: "Memoria", m3: "Teclear", m4: "Test de colores", m5: "Puzle deslizante", m6: "Leer en voz alta",
+    m7: "Agitar", m8: "Caminar", m9: "Sentadillas o saltos de tijera", m10: "Estiramientos", m11: "Baile",
+    m12: "Café", m13: "Vaso de agua", m14: "Desayuno", m15: "Mirar afuera", m16: "Cama hecha", m17: "Cepillarse los dientes", m18: "Luz encendida", m19: "Tu código de barras registrado",
+    legFree: "1 misión por alarma. Las 3 primeras mañanas está todo desbloqueado, para que lo pruebes todo.",
+    misSafe: "¿Y si de verdad no puedes? Para emergencias reales hay una <a href=\"#faq-notfall\">parada de emergencia</a>. Siempre hay una salida.",
+    legPro: "Hasta 3 misiones por alarma, en el orden que quieras. Por ejemplo: cálculo, escanear un código de barras en el baño, 15 sentadillas.",
+    snEyebrow: "Posponer con cabeza", snTitle: "Posponer, con límites.",
+    snLead: "Cinco minutos más están bien. Dos horas, no. Lo decides la noche anterior, cuando aún piensas con claridad.",
+    sn1a: "Las veces que tú fijas.", sn1b: "Con 1 a 30 minutos de intervalo. Siempre ves cuántas te quedan.",
+    sn2a: "¿Se han acabado?", sn2b: "Entonces solo valen las misiones.",
+    sn3a: "Lo resuelto, resuelto está.", sn3b: "Después de posponer sigues con tus misiones, no desde el principio.",
+    altSnooze: "Pantalla de posponer: un anillo dorado con la cuenta atrás 4:12, la hora a la que vuelve a sonar (06:40) y 1 de 2 posposiciones usadas.",
+    sunTitle: "Buenos días. Esta vez, de verdad.",
+    sunLead: "Resuelves la última misión, el sonido se apaga al instante y la pantalla se llena de luz. El silencio es la recompensa.",
+    sun1: "Sin confeti, sin toques de más.", sun2: "Ves a qué hora te levantaste y cuánto tardaste.", sun3: "Si quieres, comparte tu mañana como una tarjeta. Sin nombre, sin fecha.",
+    altSun: "Pantalla luminosa tras la última misión: un sol con una marca de verificación, la alarma apagada y un saludo de buenos días.",
+    prTitle: "Pagas una vez. Sin suscripción.",
+    prLead: "Empieza gratis. Pro, pago único de 14,99 €.",
+    prPrice: "14,99 €", prOnce: "Una vez. Para siempre.", prLaunch: "Precio de lanzamiento hasta el 7 de febrero de 2027; después, 19,99 €.",
+    pr1: "Pruébalo primero: las 3 primeras mañanas está todo desbloqueado.", pr2: "Con En familia.", pr3: "Sin anuncios, en ninguna versión.",
+    tCap: "Comparación entre la versión gratuita y {b} Pro", tFree: "Gratis", yes: "Sí",
+    t1: "Alarmas", t1a: "ilimitadas", t2: "Suena en silencio y con un modo de concentración", t3: "Límites para posponer",
+    t4: "Misiones", t4a: "7", t4b: "las 19", t5: "Misiones por alarma", t5b: "hasta 3", t6: "Modo Sorpresa", t6b: "Suave, Normal, Salvaje",
+    t7a: "próxima alarma", t7b: "+ vista previa de la sorpresa y progreso", t8: "Precio", t8a: "0 €", t8b: "14,99 € una vez",
+    pvEyebrow: "Privado", pvTitle: "Sin cuenta. Sin rastreo.",
+    pvLead: "Un despertador no necesita saber quién eres. {b} no lo pregunta.",
+    pv1: "Sin cuenta", pv1t: "Sin registro, sin correo electrónico. Instala, pon una alarma y listo.",
+    pv2: "Sin rastreo, sin anuncios", pv2t: "Sin servicios de analítica ni redes publicitarias. Esta página tampoco carga nada de servidores de terceros.",
+    pv3: "Se comprueba en tu iPhone", pv3t: "Las fotos, los movimientos y la voz se comprueban en el dispositivo. Las fotos salen solo de la cámara, no se guardan y no se suben a ningún sitio.",
+    pvLink: "Leer la política de privacidad",
+    wEyebrow: "Apple Watch · app compañera", wTitle: "Tu próxima alarma, en la muñeca.",
+    wLead: "La app del Watch es una compañera sencilla. Muestra cuándo suena la alarma de mañana. Las misiones se resuelven en el iPhone.",
+    w1: "Tu próxima alarma de un vistazo", w2: "Vista previa de la sorpresa y tu progreso por la mañana",
+    altWatch: "Boceto de la app del Watch: mañana, 06:30, Trabajo, tres iconos de misión.", wTomorrow: "Mañana", wWork: "Trabajo",
+    faqTitle: "Bueno saberlo.",
+    q1: "¿{b} suena cuando mi iPhone está en silencio?",
+    a1: "Sí. {b} usa el sistema de alarmas de iOS (AlarmKit), así que suena aunque tu iPhone esté en silencio o con un modo de concentración.",
+    q2: "¿Qué pasa si simplemente salgo de la app?",
+    a2: "Si sales de la app, vuelve a sonar. Solo hay silencio cuando has resuelto tus misiones.",
+    q3: "¿Hay una parada de emergencia si de verdad no puedo?",
+    a3: "Sí. Si estás enfermo o te has hecho daño, o si una detección no funciona de ninguna manera, detienes la alarma con la parada de emergencia: mantén pulsado el botón y escribe una frase corta. Tarda un momento a propósito y no cuenta como mañana conseguida. Así {b} es firme, pero justo.",
+    q4: "¿Cuánto cuesta {b}?",
+    a4: "La descarga es gratis y la versión gratuita no tiene límite de tiempo. {b} Pro cuesta 14,99 € una sola vez (precio de lanzamiento hasta el 7 de febrero de 2027; después, 19,99 €). No hay suscripción.",
+    q5: "¿Qué incluye la versión gratuita?",
+    a5: "Todas las alarmas que quieras, límites para posponer, 7 misiones (cálculo, memoria, teclear, test de colores, puzle deslizante, agitar, pasos), 1 misión por alarma y el Modo Sorpresa en nivel Suave. Además, las 3 primeras mañanas está todo desbloqueado.",
+    q6: "¿Se guardan o se suben mis fotos?",
+    a6: "No. Las fotos salen solo de la cámara, se comprueban en tu iPhone y no se guardan ni se suben.",
+    q7: "¿Qué hace el Apple Watch?",
+    a7: "Muestra tu próxima alarma. Con Pro, también la vista previa de la sorpresa y tu progreso por la mañana. Las misiones se resuelven en el iPhone, y la alarma suena allí.",
+    q8: "¿Qué necesito?",
+    a8: "Un iPhone con iOS 26 o posterior. La app está disponible en español, inglés, alemán, francés, ruso, japonés y chino simplificado.",
+    altIcon: "Icono de la app {b}: un despertador iridiscente con una marca de verificación",
+    ctaTitle: "Mañana te levantas.", ctaLead: "Prueba todo durante 3 mañanas; después sigue gratis o desbloquea Pro con un solo pago. Sin suscripción.",
+    footPrivacy: "Privacidad", footImprint: "Aviso legal", toTop: "Volver arriba",
+    legal: "{b} by softriot studios. Apple, iPhone, Apple Watch y App Store son marcas comerciales de Apple Inc."
+  },
+  fr: {
+    _title: "{b} – Le réveil à missions. Il s’arrête quand tu es debout.",
+    _desc: "{b} est un réveil à missions pour iPhone. Il ne s’arrête qu’une fois les missions réussies. Le Mode Surprise en tire de nouvelles chaque matin. Commence gratuitement, achète Pro une seule fois. Sans abonnement.",
+    skip: "Aller au contenu", navMain: "Navigation principale", navFoot: "Pied de page", langLabel: "Langue",
+    navSurprise: "Mode Surprise", navMissions: "Missions", navPrice: "Prix", navPrivacy: "Confidentialité",
+    heroEyebrow: "Le réveil à missions · pour iPhone",
+    heroTitle: "D’abord tes missions. Ensuite, le silence.",
+    heroLead: "{b} ne s’arrête qu’une fois tes missions réussies : un peu de calcul, quelques squats, une photo de ton café. Quand tu as fini, tu es réveillé.",
+    soon: "Bientôt sur l’App Store", heroSub: "Commence gratuitement. Pro : 14,99 € une seule fois.",
+    fact1: "Sonne même en mode Silencieux", fact2: "19 missions", fact3: "Pas de compte, pas d’abonnement",
+    altRinging: "{b} sonne à 06:30 : « 3 missions, puis le silence. » En dessous, calcul, code-barres et squats, le bouton pour commencer à se réveiller et un rappel de 5 min, encore 2.",
+    howEyebrow: "Le déroulé de ton matin",
+    howTitle: "Plus tu es réveillé, plus il fait clair.",
+    howLead: "Tu fixes les règles la veille. Le matin, {b} s’y tient, même si tu changes d’avis.",
+    how1When: "La veille", how1Title: "Tu choisis ta preuve.", how1Text: "Choisis tes missions ou laisse le Mode Surprise lancer les dés. Décide combien de rappels tu t’accordes.",
+    how2When: "Ça sonne", how2Title: "Des missions, pas un simple geste.", how2Text: "Même en mode Silencieux et en mode de concentration. Chaque mission réussie fait monter l’horizon. Si tu quittes l’app, il sonne à nouveau.",
+    how3When: "Réussi", how3Title: "Le silence, tout de suite.", how3Text: "À la dernière bonne réponse, le son s’arrête et ton écran s’illumine. Bonjour.",
+    surpriseTitle: "Chaque matin, un nouveau défi.",
+    surpriseLead: "Laisse le réveil décider. Quand il sonne, le Mode Surprise tire au sort parmi les missions que tu autorises. Tu ne découvres ce qui t’attend qu’au moment où ça sonne.",
+    lvl1: "Doux", lvl2: "Normal", lvl3: "Sauvage", lvl1d: "1 mission facile", lvl2d: "2 missions, niveau moyen", lvl3d: "3 missions, les versions plus corsées",
+    tagFree: "Gratuit",
+    surpriseNote: "Le tirage ne porte que sur ce que tu as autorisé et configuré. Jamais les missions de la veille.",
+    altSurprise: "Mode Surprise à 07:15 avec trois cartes tirées : 24 squats, lecture à voix haute, photo du café.",
+    misEyebrow: "19 missions", misTitle: "Pour la tête et le corps.",
+    misLead: "Sept missions sont gratuites, sans limite de temps. {b} Pro débloque les 19.",
+    g1: "Tête", g1c: "6 missions", g2: "Mouvement", g2c: "5 missions · le suivi du corps compte pour toi", g3: "Photo et scan", g3c: "8 missions · uniquement depuis l’appareil photo",
+    m1: "Calcul", m2: "Mémoire", m3: "Recopier", m4: "Test des couleurs", m5: "Taquin", m6: "Lire à voix haute",
+    m7: "Secouer", m8: "Faire des pas", m9: "Squats ou jumping jacks", m10: "Étirements", m11: "Danse",
+    m12: "Café", m13: "Verre d’eau", m14: "Petit-déjeuner", m15: "Coup d’œil dehors", m16: "Lit fait", m17: "Brossage de dents", m18: "Lumière allumée", m19: "Ton code-barres enregistré",
+    legFree: "1 mission par alarme. Les 3 premiers matins, tout est débloqué pour que tu puisses tout essayer.",
+    misSafe: "Et si ce n’est vraiment pas possible ? Pour les vraies urgences, il y a un <a href=\"#faq-notfall\">arrêt d’urgence</a>. Il y a toujours une solution.",
+    legPro: "Jusqu’à 3 missions par alarme, dans l’ordre que tu veux. Par exemple : calcul, code-barres à scanner dans la salle de bain, 15 squats.",
+    snEyebrow: "Un rappel raisonnable", snTitle: "Le rappel, avec des limites.",
+    snLead: "Cinq minutes de plus, d’accord. Deux heures, non. Tu décides la veille, quand tu as encore les idées claires.",
+    sn1a: "Des rappels que tu fixes toi-même.", sn1b: "Espacés de 1 à 30 minutes. Tu vois toujours combien il en reste.",
+    sn2a: "Tous utilisés ?", sn2b: "Alors seules les missions comptent.",
+    sn3a: "Ce qui est réussi reste réussi.", sn3b: "Après un rappel, tu reprends tes missions là où tu en étais, pas depuis le début.",
+    altSnooze: "Écran de rappel : un anneau doré avec un compte à rebours de 4:12, l’heure de la prochaine sonnerie (06:40) et 1 rappel utilisé sur 2.",
+    sunTitle: "Bonjour. Pour de bon, cette fois.",
+    sunLead: "Dernière mission réussie : le son s’arrête aussitôt et ton écran s’illumine. Le silence est la récompense.",
+    sun1: "Pas de confettis, pas de geste en plus.", sun2: "Tu vois à quelle heure tu t’es levé et combien de temps il t’a fallu.", sun3: "Partage ton matin sous forme de carte si tu veux. Sans nom, sans date.",
+    altSun: "Écran lumineux après la dernière mission : un soleil avec une coche, l’alarme coupée et un bonjour.",
+    prTitle: "Tu paies une fois. Sans abonnement.",
+    prLead: "Commence gratuitement. Pro : 14,99 € une seule fois.",
+    prPrice: "14,99 €", prOnce: "Une fois. Pour toujours.", prLaunch: "Prix de lancement jusqu’au 7 février 2027, puis 19,99 €.",
+    pr1: "Essaie d’abord : les 3 premiers matins, tout est débloqué.", pr2: "Partage familial inclus.", pr3: "Pas de pub, dans aucune version.",
+    tCap: "Comparaison entre la version gratuite et {b} Pro", tFree: "Gratuit", yes: "Oui",
+    t1: "Alarmes", t1a: "illimitées", t2: "Sonne en mode Silencieux et en mode de concentration", t3: "Limites de rappel",
+    t4: "Missions", t4a: "7", t4b: "les 19", t5: "Missions par alarme", t5b: "jusqu’à 3", t6: "Mode Surprise", t6b: "Doux, Normal, Sauvage",
+    t7a: "prochaine alarme", t7b: "+ aperçu de la surprise et progression", t8: "Prix", t8a: "0 €", t8b: "14,99 € une fois",
+    pvEyebrow: "Privé", pvTitle: "Pas de compte. Pas de suivi.",
+    pvLead: "Un réveil n’a pas besoin de savoir qui tu es. {b} ne le demande pas.",
+    pv1: "Pas de compte", pv1t: "Pas d’inscription, pas d’adresse e-mail. Tu installes, tu règles une alarme, c’est tout.",
+    pv2: "Pas de suivi, pas de pub", pv2t: "Aucun service d’analyse, aucune régie publicitaire. Cette page ne charge rien non plus depuis des serveurs tiers.",
+    pv3: "Vérifié sur ton iPhone", pv3t: "Photos, mouvements et voix sont vérifiés sur l’appareil. Les photos viennent uniquement de l’appareil photo et ne sont ni enregistrées ni envoyées.",
+    pvLink: "Lire la politique de confidentialité",
+    wEyebrow: "Apple Watch · app compagnon", wTitle: "Ta prochaine alarme, au poignet.",
+    wLead: "L’app Watch est une compagne toute simple. Elle indique quand sonne l’alarme de demain. Les missions se font sur l’iPhone.",
+    w1: "Ta prochaine alarme en un coup d’œil", w2: "Aperçu de la surprise et ta progression du matin",
+    altWatch: "Croquis de l’app Watch : demain, 06:30, Travail, trois icônes de mission.", wTomorrow: "Demain", wWork: "Travail",
+    faqTitle: "Bon à savoir.",
+    q1: "{b} sonne-t-il quand mon iPhone est en mode Silencieux ?",
+    a1: "Oui. {b} utilise le système d’alarme d’iOS (AlarmKit) : il sonne même quand ton iPhone est en mode Silencieux ou qu’un mode de concentration est actif.",
+    q2: "Que se passe-t-il si je quitte simplement l’app ?",
+    a2: "Si tu quittes l’app, il sonne à nouveau. Le calme ne revient qu’une fois tes missions réussies.",
+    q3: "Y a-t-il un arrêt d’urgence si ce n’est vraiment pas possible ?",
+    a3: "Oui. Si tu es malade ou blessé, ou si une détection ne fonctionne tout simplement pas, tu arrêtes l’alarme avec l’arrêt d’urgence : maintiens le bouton appuyé, puis recopie une courte phrase. Cela prend un instant, c’est voulu, et ça ne compte pas comme un matin réussi. C’est ainsi que {b} reste ferme, mais juste.",
+    q4: "Combien coûte {b} ?",
+    a4: "Le téléchargement est gratuit et la version gratuite n’a pas de limite de temps. {b} Pro coûte 14,99 € une seule fois (prix de lancement jusqu’au 7 février 2027, puis 19,99 €). Il n’y a pas d’abonnement.",
+    q5: "Que contient la version gratuite ?",
+    a5: "Autant d’alarmes que tu veux, limites de rappel, 7 missions (calcul, mémoire, recopier, test des couleurs, taquin, secouer, pas), 1 mission par alarme et le Mode Surprise au niveau Doux. En plus, les 3 premiers matins, tout est débloqué.",
+    q6: "Mes photos sont-elles enregistrées ou envoyées ?",
+    a6: "Non. Les photos viennent uniquement de l’appareil photo, sont vérifiées sur ton iPhone et ne sont ni enregistrées ni envoyées.",
+    q7: "À quoi sert l’Apple Watch ?",
+    a7: "Elle affiche ta prochaine alarme. Avec Pro, elle montre aussi l’aperçu de la surprise et ta progression du matin. Les missions se font sur l’iPhone, et c’est lui qui sonne.",
+    q8: "De quoi ai-je besoin ?",
+    a8: "D’un iPhone avec iOS 26 ou une version ultérieure. L’app est disponible en français, anglais, allemand, espagnol, russe, japonais et chinois simplifié.",
+    altIcon: "Icône de l’app {b} : un réveil irisé avec une coche",
+    ctaTitle: "Demain, tu te lèves.", ctaLead: "Teste tout pendant 3 matins, puis continue gratuitement ou débloque Pro en une fois. Sans abonnement.",
+    footPrivacy: "Confidentialité", footImprint: "Mentions légales", toTop: "Haut de page",
+    legal: "{b} by softriot studios. Apple, iPhone, Apple Watch et App Store sont des marques d’Apple Inc."
+  },
+  ru: {
+    _title: "{b} – Будильник с заданиями. Выключится, когда ты встанешь.",
+    _desc: "{b} — будильник с заданиями для iPhone. Он выключается, только когда ты их выполнишь. Режим сюрпризов каждое утро выбирает новые. Начни бесплатно, купи Pro один раз. Без подписки.",
+    skip: "Перейти к содержимому", navMain: "Основная навигация", navFoot: "Нижнее меню", langLabel: "Язык",
+    navSurprise: "Режим сюрпризов", navMissions: "Задания", navPrice: "Цена", navPrivacy: "Приватность",
+    heroEyebrow: "Будильник с заданиями · для iPhone",
+    heroTitle: "Сначала задания. Потом тишина.",
+    heroLead: "{b} выключается, только когда ты выполнишь задания: несколько примеров, приседания, фото твоего кофе. Когда закончишь, ты уже проснулся.",
+    soon: "Скоро в App Store", heroSub: "Начни бесплатно. Pro — 14,99 € один раз.",
+    fact1: "Звонит даже в беззвучном режиме", fact2: "19 заданий", fact3: "Без аккаунта, без подписки",
+    altRinging: "{b} звонит в 06:30: «3 задания — и тишина». Ниже счёт, штрихкод и приседания, кнопка начала пробуждения и «Отложить на 5 мин», осталось 2.",
+    howEyebrow: "Как проходит твоё утро",
+    howTitle: "Чем бодрее ты, тем светлее экран.",
+    howLead: "Правила ты задаёшь с вечера. Утром {b} их соблюдает, даже если ты передумаешь.",
+    how1When: "С вечера", how1Title: "Ты выбираешь доказательство.", how1Text: "Выбери задания или доверь выбор режиму сюрпризов. Реши, сколько раз можно отложить.",
+    how2When: "Звонок", how2Title: "Задания вместо смахивания.", how2Text: "Даже в беззвучном режиме и при фокусировании. С каждым выполненным заданием горизонт поднимается. Выйдешь из приложения — зазвонит снова.",
+    how3When: "Выполнено", how3Title: "Тишина сразу.", how3Text: "С последним верным ответом звук смолкает, а экран наполняется светом. Доброе утро.",
+    surpriseTitle: "Каждое утро — новый вызов.",
+    surpriseLead: "Пусть решает будильник. Когда он звонит, режим сюрпризов случайно выбирает из заданий, которые ты разрешил. Что выпало, ты узнаёшь только в момент звонка.",
+    lvl1: "Мягко", lvl2: "Обычно", lvl3: "Мощно", lvl1d: "1 лёгкое задание", lvl2d: "2 задания, средняя сложность", lvl3d: "3 задания, усиленные версии",
+    tagFree: "Бесплатно",
+    surpriseNote: "Выбирается только то, что ты разрешил и настроил. Никогда не вчерашние задания.",
+    altSurprise: "Режим сюрпризов в 07:15, три выпавшие карты: 24 приседания, чтение вслух, фото кофе.",
+    misEyebrow: "19 заданий", misTitle: "Для головы и тела.",
+    misLead: "Семь заданий бесплатны, без ограничения по времени. {b} Pro открывает все 19.",
+    g1: "Голова", g1c: "6 заданий", g2: "Движение", g2c: "5 заданий · отслеживание тела считает за тебя", g3: "Фото и скан", g3c: "8 заданий · только с камеры",
+    m1: "Счёт", m2: "Память", m3: "Набор текста", m4: "Тест с цветами", m5: "Пятнашки", m6: "Чтение вслух",
+    m7: "Встряхивание", m8: "Шаги", m9: "Приседания или прыжки", m10: "Растяжка", m11: "Танец",
+    m12: "Кофе", m13: "Стакан воды", m14: "Завтрак", m15: "Вид из окна", m16: "Заправленная кровать", m17: "Чистка зубов", m18: "Включённый свет", m19: "Твой зарегистрированный штрихкод",
+    legFree: "1 задание на будильник. Первые 3 утра открыто всё, чтобы ты мог попробовать каждую функцию.",
+    misSafe: "А если совсем никак? Для настоящих экстренных случаев есть <a href=\"#faq-notfall\">экстренная остановка</a>. Выход есть всегда.",
+    legPro: "До 3 заданий на будильник, в своём порядке. Например: счёт, скан штрихкода в ванной, 15 приседаний.",
+    snEyebrow: "Откладывание по-честному", snTitle: "Откладывание с границами.",
+    snLead: "Ещё пять минут — нормально. Два часа — уже нет. Ты решаешь это с вечера, на ясную голову.",
+    sn1a: "Столько раз, сколько задашь сам.", sn1b: "С интервалом от 1 до 30 минут. Всегда видно, сколько осталось.",
+    sn2a: "Всё использовано?", sn2b: "Тогда помогут только задания.",
+    sn3a: "Выполненное остаётся выполненным.", sn3b: "После откладывания ты продолжаешь задания, а не начинаешь заново.",
+    altSnooze: "Экран откладывания: золотое кольцо с обратным отсчётом 4:12, время следующего звонка (06:40), использована 1 отсрочка из 2.",
+    sunTitle: "Доброе утро. На этот раз по-настоящему.",
+    sunLead: "Последнее задание выполнено — звук сразу смолкает, а экран наполняется светом. Тишина и есть награда.",
+    sun1: "Без конфетти и лишних нажатий.", sun2: "Видно, во сколько ты встал и сколько это заняло.", sun3: "Хочешь — поделись своим утром в виде карточки. Без имени и даты.",
+    altSun: "Светлый экран после последнего задания: солнце с галочкой, будильник выключен, пожелание доброго утра.",
+    prTitle: "Один платёж. Без подписки.",
+    prLead: "Начни бесплатно. Pro — 14,99 € один раз.",
+    prPrice: "14,99 €", prOnce: "Один раз. Навсегда.", prLaunch: "Стартовая цена до 7 февраля 2027 года, затем 19,99 €.",
+    pr1: "Сначала попробуй: первые 3 утра открыто всё.", pr2: "С Семейным доступом.", pr3: "Без рекламы, в любой версии.",
+    tCap: "Сравнение бесплатной версии и {b} Pro", tFree: "Бесплатно", yes: "Да",
+    t1: "Будильники", t1a: "без ограничений", t2: "Звонит в беззвучном режиме и при фокусировании", t3: "Границы откладывания",
+    t4: "Задания", t4a: "7", t4b: "все 19", t5: "Заданий на будильник", t5b: "до 3", t6: "Режим сюрпризов", t6b: "Мягко, Обычно, Мощно",
+    t7a: "следующий будильник", t7b: "+ предпросмотр сюрприза и прогресс", t8: "Цена", t8a: "0 €", t8b: "14,99 € один раз",
+    pvEyebrow: "Приватность", pvTitle: "Без аккаунта. Без отслеживания.",
+    pvLead: "Будильнику не нужно знать, кто ты. {b} и не спрашивает.",
+    pv1: "Без аккаунта", pv1t: "Без регистрации и адреса почты. Установи, поставь будильник — готово.",
+    pv2: "Без отслеживания и рекламы", pv2t: "Никакой аналитики и рекламных сетей. Эта страница тоже ничего не загружает со сторонних серверов.",
+    pv3: "Проверка на твоём iPhone", pv3t: "Фото, движения и речь проверяются на устройстве. Фото делаются только камерой, не сохраняются и никуда не загружаются.",
+    pvLink: "Читать политику конфиденциальности",
+    wEyebrow: "Apple Watch · приложение-компаньон", wTitle: "Следующий будильник — на запястье.",
+    wLead: "Приложение для часов — простой компаньон. Оно показывает, когда прозвонит завтрашний будильник. Задания выполняются на iPhone.",
+    w1: "Следующий будильник с одного взгляда", w2: "Предпросмотр сюрприза и твой утренний прогресс",
+    altWatch: "Эскиз приложения для часов: завтра, 06:30, Работа, три значка заданий.", wTomorrow: "Завтра", wWork: "Работа",
+    faqTitle: "Полезно знать.",
+    q1: "{b} звонит, когда iPhone в беззвучном режиме?",
+    a1: "Да. {b} использует системные будильники iOS (AlarmKit), поэтому звонит, даже когда iPhone в беззвучном режиме или включено фокусирование.",
+    q2: "Что будет, если просто выйти из приложения?",
+    a2: "Выйдешь из приложения — он зазвонит снова. Тихо становится только после выполнения заданий.",
+    q3: "Есть ли экстренная остановка, если совсем никак?",
+    a3: "Да. Если ты болен или получил травму либо распознавание никак не срабатывает, будильник можно остановить экстренной остановкой: удерживай кнопку и набери короткую фразу. Это намеренно занимает немного времени и не засчитывается как удачное утро. Так {b} остаётся строгим, но честным.",
+    q4: "Сколько стоит {b}?",
+    a4: "Загрузка бесплатна, и у бесплатной версии нет ограничения по времени. {b} Pro стоит 14,99 € один раз (стартовая цена до 7 февраля 2027 года, затем 19,99 €). Подписки нет.",
+    q5: "Что входит в бесплатную версию?",
+    a5: "Сколько угодно будильников, границы откладывания, 7 заданий (счёт, память, набор текста, тест с цветами, пятнашки, встряхивание, шаги), 1 задание на будильник и режим сюрпризов на уровне «Мягко». Кроме того, первые 3 утра открыто всё.",
+    q6: "Мои фото сохраняются или куда-то загружаются?",
+    a6: "Нет. Фото делаются только камерой, проверяются на твоём iPhone, не сохраняются и никуда не загружаются.",
+    q7: "Что делают Apple Watch?",
+    a7: "Показывают следующий будильник. С Pro — ещё и предпросмотр сюрприза и твой утренний прогресс. Задания выполняются на iPhone, и звонит тоже он.",
+    q8: "Что мне нужно?",
+    a8: "iPhone с iOS 26 или новее. Приложение доступно на русском, английском, немецком, испанском, французском, японском и упрощённом китайском.",
+    altIcon: "Значок приложения {b}: переливающийся будильник с галочкой",
+    ctaTitle: "Завтра ты встанешь.", ctaLead: "Первые 3 утра открыто всё, дальше пользуйся бесплатно или открой Pro один раз. Без подписки.",
+    footPrivacy: "Приватность", footImprint: "Правовая информация", toTop: "Наверх",
+    legal: "{b} by softriot studios. Apple, iPhone, Apple Watch и App Store являются товарными знаками Apple Inc."
+  },
+  ja: {
+    _title: "{b} – ミッションつき目覚まし時計。起き上がるまで止まらない。",
+    _desc: "{b}は、iPhone用のミッションつき目覚まし時計です。ミッションをクリアするまで止まりません。サプライズモードが毎朝新しいミッションを抽選。無料で始めて、Proは一度の購入だけ。サブスクなし。",
+    skip: "本文へスキップ", navMain: "メインナビゲーション", navFoot: "フッター", langLabel: "言語",
+    navSurprise: "サプライズモード", navMissions: "ミッション", navPrice: "価格", navPrivacy: "プライバシー",
+    heroEyebrow: "ミッションつき目覚まし時計 · iPhone用",
+    heroTitle: "まずミッション。それから静けさ。",
+    heroLead: "{b}は、ミッションをクリアするまで止まりません。計算を少し、スクワットを数回、コーヒーの写真を1枚。終わるころには、すっかり目が覚めています。",
+    soon: "App Storeで近日公開", heroSub: "無料で始められます。Proは買い切り€14.99。",
+    fact1: "消音モードでも鳴る", fact2: "19種類のミッション", fact3: "アカウント不要、サブスクなし",
+    altRinging: "06:30に鳴っている{b}の画面。「ミッション3個で、静かになります。」の下に計算、バーコード、スクワット、目覚めをスタートするボタン、スヌーズ5分（残り2回）。",
+    howEyebrow: "あなたの朝の流れ",
+    howTitle: "目が覚めるほど、画面が明るくなる。",
+    howLead: "ルールは前の晩に自分で決めます。朝、気が変わっても、{b}はそのルールを守ります。",
+    how1When: "前の晩", how1Title: "起きた証拠を選ぶ。", how1Text: "ミッションを選ぶか、サプライズモードの抽選にまかせましょう。スヌーズできる回数も決めます。",
+    how2When: "アラームが鳴る", how2Title: "スワイプではなく、ミッション。", how2Text: "消音モードでも集中モード中でも鳴ります。ミッションをクリアするたびに地平線が上がります。アプリを離れると、また鳴ります。",
+    how3When: "クリア", how3Title: "すぐに静かに。", how3Text: "最後の正解で音が止まり、画面が朝の光で明るくなります。おはようございます。",
+    surpriseTitle: "毎朝、新しいチャレンジ。",
+    surpriseLead: "選ぶのはアラームにおまかせ。鳴った瞬間に、あなたが許可したミッションの中からサプライズモードがランダムに抽選します。何が出るかは、鳴ってからのお楽しみ。",
+    lvl1: "ソフト", lvl2: "ノーマル", lvl3: "ワイルド", lvl1d: "かんたんなミッション1個", lvl2d: "ミッション2個、ふつう", lvl3d: "ミッション3個、よりハードな内容",
+    tagFree: "無料",
+    surpriseNote: "抽選されるのは、あなたが許可して設定したものだけ。昨日と同じミッションにはなりません。",
+    altSurprise: "07:15のサプライズモード。抽選された3枚のカード：スクワット24回、音読、コーヒーの写真。",
+    misEyebrow: "19種類のミッション", misTitle: "頭と体のために。",
+    misLead: "7種類のミッションは期間の制限なく無料。{b} Proで19種類すべてが使えます。",
+    g1: "頭脳", g1c: "6種類", g2: "運動", g2c: "5種類 · ボディトラッキングがカウント", g3: "写真とスキャン", g3c: "8種類 · カメラで撮った写真だけ",
+    m1: "計算", m2: "記憶", m3: "タイピング", m4: "色ことばテスト", m5: "スライドパズル", m6: "音読",
+    m7: "シェイク", m8: "歩く", m9: "スクワットまたはジャンピングジャック", m10: "ストレッチ", m11: "ダンス",
+    m12: "コーヒー", m13: "コップの水", m14: "朝食", m15: "外の景色", m16: "整えたベッド", m17: "歯みがき", m18: "部屋の明かり", m19: "登録したバーコード",
+    legFree: "アラームごとにミッション1個。最初の3回の朝はすべての機能が使えるので、ひととおり試せます。",
+    misSafe: "どうしても無理なときは？本当の緊急時のために<a href=\"#faq-notfall\">緊急停止</a>があります。止める方法は必ずあります。",
+    legPro: "アラームごとに最大3個、好きな順番で。たとえば、計算、洗面所でバーコードをスキャン、スクワット15回。",
+    snEyebrow: "フェアなスヌーズ", snTitle: "スヌーズには上限を。",
+    snLead: "あと5分なら大丈夫。2時間は長すぎます。頭がはっきりしている前の晩に、自分で決めておきます。",
+    sn1a: "回数は自分で決める。", sn1b: "間隔は1〜30分。残りの回数はいつでも確認できます。",
+    sn2a: "使い切ったら？", sn2b: "あとはミッションだけです。",
+    sn3a: "クリアした分はそのまま。", sn3b: "スヌーズのあとは、最初からではなく続きから再開します。",
+    altSnooze: "スヌーズ画面：金色のリングに4:12のカウントダウン、次に鳴る時刻（06:40）、スヌーズ2回中1回使用。",
+    sunTitle: "おはようございます。今度こそ、本当に。",
+    sunLead: "最後のミッションをクリアすると、音はすぐに止まり、画面が朝の光で明るくなります。静けさがごほうびです。",
+    sun1: "紙吹雪も、余計なタップもなし。", sun2: "起きた時刻と、かかった時間がわかります。", sun3: "よければ、朝の記録をカードにして共有できます。名前も日付も入りません。",
+    altSun: "最後のミッションのあとの明るい画面：チェックマークのついた太陽、アラーム停止の表示、朝のあいさつ。",
+    prTitle: "支払いは一度だけ。サブスクなし。",
+    prLead: "無料で始められます。Proは買い切り€14.99。",
+    prPrice: "€14.99", prOnce: "一度きり。ずっと使える。", prLaunch: "2027年2月7日までローンチ価格、以降は€19.99。",
+    pr1: "まずはお試し：最初の3回の朝はすべての機能が使えます。", pr2: "ファミリー共有に対応。", pr3: "どのバージョンにも広告はありません。",
+    tCap: "無料版と{b} Proの比較", tFree: "無料", yes: "あり",
+    t1: "アラーム", t1a: "無制限", t2: "消音モード・集中モードでも鳴る", t3: "スヌーズの上限",
+    t4: "ミッション", t4a: "7", t4b: "19種類すべて", t5: "アラームごとのミッション数", t5b: "最大3個", t6: "サプライズモード", t6b: "ソフト、ノーマル、ワイルド",
+    t7a: "次のアラーム", t7b: "＋サプライズのプレビューと進み具合", t8: "価格", t8a: "€0", t8b: "€14.99（買い切り）",
+    pvEyebrow: "プライバシー", pvTitle: "アカウント不要。トラッキングなし。",
+    pvLead: "目覚まし時計が、あなたが誰かを知る必要はありません。{b}はたずねません。",
+    pv1: "アカウント不要", pv1t: "登録もメールアドレスも不要。インストールして、アラームを設定するだけ。",
+    pv2: "トラッキングなし、広告なし", pv2t: "解析サービスも広告ネットワークも使いません。このページも外部サーバーから何も読み込みません。",
+    pv3: "あなたのiPhone上で確認", pv3t: "写真、動き、音声はデバイス上で確認します。写真はカメラで撮ったものだけを使い、保存もアップロードもしません。",
+    pvLink: "プライバシーポリシーを読む",
+    wEyebrow: "Apple Watch · コンパニオンアプリ", wTitle: "次のアラームを、手首で。",
+    wLead: "Watchアプリはシンプルなコンパニオンアプリです。明日のアラームが鳴る時刻を表示します。ミッションはiPhoneで行います。",
+    w1: "次のアラームがひと目でわかる", w2: "サプライズのプレビューと朝の進み具合",
+    altWatch: "Watchアプリのスケッチ：明日、06:30、仕事、3つのミッションアイコン。", wTomorrow: "明日", wWork: "仕事",
+    faqTitle: "よくある質問。",
+    q1: "iPhoneが消音モードでも{b}は鳴りますか？",
+    a1: "はい。{b}はiOSのアラーム機能（AlarmKit）を使っているので、iPhoneが消音モードでも、集中モード中でも鳴ります。",
+    q2: "アプリを離れるとどうなりますか？",
+    a2: "アプリを離れると、また鳴ります。静かになるのは、ミッションをクリアしたときだけです。",
+    q3: "どうしても無理なときのための緊急停止はありますか？",
+    a3: "はい。体調が悪いとき、ケガをしたとき、認識がどうしてもうまくいかないときは、緊急停止でアラームを止められます。ボタンを長押しして、短い文を入力してください。あえて少し手間がかかるようにしてあり、達成した朝としてはカウントされません。{b}は厳しいけれど、フェアです。",
+    q4: "{b}の価格は？",
+    a4: "ダウンロードは無料で、無料版に期間の制限はありません。{b} Proは買い切り€14.99です（2027年2月7日までのローンチ価格、以降は€19.99）。サブスクはありません。",
+    q5: "無料版には何が含まれますか？",
+    a5: "アラームは何個でも、スヌーズの上限設定、7種類のミッション（計算、記憶、タイピング、色ことばテスト、スライドパズル、シェイク、歩数）、アラームごとに1個のミッション、サプライズモードの「ソフト」。さらに、最初の3回の朝はすべての機能が使えます。",
+    q6: "写真は保存またはアップロードされますか？",
+    a6: "いいえ。写真はカメラで撮ったものだけを使い、あなたのiPhone上で確認し、保存もアップロードもしません。",
+    q7: "Apple Watchでは何ができますか？",
+    a7: "次のアラームを表示します。Proでは、サプライズのプレビューと朝の進み具合も確認できます。ミッションはiPhoneで行い、アラームもiPhoneで鳴ります。",
+    q8: "何が必要ですか？",
+    a8: "iOS 26以降を搭載したiPhone。アプリは日本語、英語、ドイツ語、スペイン語、フランス語、ロシア語、簡体字中国語に対応しています。",
+    altIcon: "{b}のアプリアイコン：チェックマークのついた玉虫色の目覚まし時計",
+    ctaTitle: "明日は、起きられる。", ctaLead: "最初の3回の朝はすべての機能を試せます。その後も無料で使い続けるか、一度の購入でProをアンロック。サブスクなし。",
+    footPrivacy: "プライバシー", footImprint: "法的表示", toTop: "ページの先頭へ",
+    legal: "{b} by softriot studios。Apple、iPhone、Apple Watch、App StoreはApple Inc.の商標です。"
+  },
+  "zh-Hans": {
+    _title: "{b} – 带任务的闹钟。你起来了，它才停。",
+    _desc: "{b} 是一款 iPhone 上的任务闹钟。只有完成任务，它才会停。惊喜模式每天早上抽取新任务。免费开始，Pro 一次购买。无订阅。",
+    skip: "跳到正文", navMain: "主导航", navFoot: "页脚", langLabel: "语言",
+    navSurprise: "惊喜模式", navMissions: "任务", navPrice: "价格", navPrivacy: "隐私",
+    heroEyebrow: "带任务的闹钟 · iPhone 专用",
+    heroTitle: "先完成任务，再享安静。",
+    heroLead: "只有完成任务，{b} 才会停：做几道算术题、做几个深蹲、给你的咖啡拍张照。做完的时候，你已经清醒了。",
+    soon: "即将登陆 App Store", heroSub: "免费开始。Pro 一次性购买 €14.99。",
+    fact1: "静音模式下也会响", fact2: "19 个任务", fact3: "无需账号，无订阅",
+    altRinging: "{b} 在 06:30 响起的画面：“完成 3 个任务，然后安静。”下方是算术、条形码和深蹲，开始醒来的按钮，以及贪睡 5 分钟（还剩 2 次）。",
+    howEyebrow: "你的早晨这样度过",
+    howTitle: "你越清醒，屏幕越亮。",
+    howLead: "规则由你在前一晚定好。到了早上，即使你改变主意，{b} 也会照规则来。",
+    how1When: "前一晚", how1Title: "选择你的起床证明。", how1Text: "自己挑任务，或者交给惊喜模式掷骰子。再决定可以贪睡几次。",
+    how2When: "闹钟响起", how2Title: "做任务，而不是一划了之。", how2Text: "静音模式和专注模式下也会响。每完成一个任务，地平线就升高一点。离开 App，它会再响。",
+    how3When: "完成", how3Title: "立刻安静。", how3Text: "答对最后一题，声音停止，屏幕亮起晨光。早上好。",
+    surpriseTitle: "每天早上，一个新挑战。",
+    surpriseLead: "让闹钟来决定。闹钟响起时，惊喜模式会从你允许的任务中随机抽取。抽到什么，响的时候才揭晓。",
+    lvl1: "轻柔", lvl2: "标准", lvl3: "狂野", lvl1d: "1 个简单任务", lvl2d: "2 个任务，中等难度", lvl3d: "3 个任务，更有挑战的版本",
+    tagFree: "免费",
+    surpriseNote: "只会抽取你允许并设置好的任务。绝不重复昨天的。",
+    altSurprise: "07:15 的惊喜模式，抽出三张卡片：24 个深蹲、朗读、咖啡照片。",
+    misEyebrow: "19 个任务", misTitle: "动脑，也动身。",
+    misLead: "七个任务免费，没有时间限制。{b} Pro 解锁全部 19 个。",
+    g1: "脑力", g1c: "6 个任务", g2: "运动", g2c: "5 个任务 · 身体追踪帮你计数", g3: "拍照与扫描", g3c: "8 个任务 · 只用相机实拍",
+    m1: "算术", m2: "记忆", m3: "打字", m4: "颜色词测试", m5: "滑块拼图", m6: "朗读",
+    m7: "摇一摇", m8: "走几步", m9: "深蹲或开合跳", m10: "拉伸", m11: "跳舞",
+    m12: "咖啡", m13: "一杯水", m14: "早餐", m15: "窗外", m16: "铺好的床", m17: "刷牙", m18: "开灯", m19: "你登记的条形码",
+    legFree: "每个闹钟 1 个任务。前 3 个早晨全部功能开放，让你都能试一试。",
+    misSafe: "如果实在做不了呢？真正的紧急情况可以使用<a href=\"#faq-notfall\">紧急停止</a>。总有办法停下来。",
+    legPro: "每个闹钟最多 3 个任务，顺序由你决定。例如：算术、扫描浴室里的条形码、15 个深蹲。",
+    snEyebrow: "公平的贪睡", snTitle: "贪睡，但有上限。",
+    snLead: "再睡五分钟没问题，两个小时就太久了。趁前一晚头脑清醒时，由你自己决定。",
+    sn1a: "次数由你设定。", sn1b: "间隔 1 到 30 分钟。随时能看到还剩几次。",
+    sn2a: "都用完了？", sn2b: "那就只有完成任务才行。",
+    sn3a: "做完的就算做完。", sn3b: "贪睡之后接着做任务，不用从头再来。",
+    altSnooze: "贪睡画面：金色圆环显示 4:12 倒计时，下次响铃时间（06:40），已用 1/2 次贪睡。",
+    sunTitle: "早上好。这一次，是真的。",
+    sunLead: "完成最后一个任务，声音立刻停止，屏幕随之亮起晨光。安静就是奖励。",
+    sun1: "没有彩带，也不用多点一下。", sun2: "你能看到自己几点起床、用了多久。", sun3: "愿意的话，可以把你的早晨做成卡片分享。不含姓名和日期。",
+    altSun: "完成最后一个任务后的明亮画面：带对勾的太阳、闹钟已关闭的提示和一句早上好。",
+    prTitle: "一次付费。无订阅。",
+    prLead: "免费开始。Pro 一次性购买 €14.99。",
+    prPrice: "€14.99", prOnce: "只付一次，永久拥有。", prLaunch: "首发价截至 2027 年 2 月 7 日，之后为 €19.99。",
+    pr1: "先试后买：前 3 个早晨全部功能开放。", pr2: "支持家人共享。", pr3: "任何版本都没有广告。",
+    tCap: "免费版与 {b} Pro 对比", tFree: "免费", yes: "有",
+    t1: "闹钟", t1a: "不限数量", t2: "静音模式和专注模式下也会响", t3: "贪睡上限",
+    t4: "任务", t4a: "7", t4b: "全部 19 个", t5: "每个闹钟的任务数", t5b: "最多 3 个", t6: "惊喜模式", t6b: "轻柔、标准、狂野",
+    t7a: "下一个闹钟", t7b: "+惊喜预览和进度", t8: "价格", t8a: "€0", t8b: "€14.99，一次购买",
+    pvEyebrow: "隐私", pvTitle: "无需账号。没有跟踪。",
+    pvLead: "闹钟不需要知道你是谁。{b} 也不会问。",
+    pv1: "无需账号", pv1t: "不用注册，不用邮箱。安装、设好闹钟，就可以了。",
+    pv2: "没有跟踪，没有广告", pv2t: "不使用分析服务，也没有广告网络。本页面同样不从第三方服务器加载任何内容。",
+    pv3: "在你的 iPhone 上检查", pv3t: "照片、动作和语音都在设备上检查。照片只来自相机，不保存，也不上传。",
+    pvLink: "阅读隐私政策",
+    wEyebrow: "Apple Watch · 配套 App", wTitle: "下一个闹钟，就在手腕上。",
+    wLead: "手表 App 是一个简单的配套应用，显示明天的闹钟几点响。任务在 iPhone 上完成。",
+    w1: "下一个闹钟一目了然", w2: "惊喜预览和你早晨的进度",
+    altWatch: "手表 App 示意图：明天，06:30，工作，三个任务图标。", wTomorrow: "明天", wWork: "工作",
+    faqTitle: "常见问题。",
+    q1: "iPhone 静音时，{b} 会响吗？",
+    a1: "会。{b} 使用 iOS 的系统闹钟功能（AlarmKit），所以即使 iPhone 处于静音模式或专注模式，它也会响。",
+    q2: "如果我直接离开 App 会怎样？",
+    a2: "离开 App，它会再响。只有完成任务，才会安静下来。",
+    q3: "如果实在做不了，有紧急停止吗？",
+    a3: "有。如果你生病或受伤，或者某项识别怎么也不成功，可以用紧急停止结束闹钟：按住按钮，然后输入一句短句。这个过程特意设计得需要一点时间，并且不计为成功的早晨。这样 {b} 既严格，又公平。",
+    q4: "{b} 多少钱？",
+    a4: "下载免费，免费版没有时间限制。{b} Pro 一次性购买 €14.99（首发价截至 2027 年 2 月 7 日，之后为 €19.99）。没有订阅。",
+    q5: "免费版包含什么？",
+    a5: "闹钟数量不限、贪睡上限、7 个任务（算术、记忆、打字、颜色词测试、滑块拼图、摇一摇、步数）、每个闹钟 1 个任务，以及“轻柔”等级的惊喜模式。此外，前 3 个早晨全部功能开放。",
+    q6: "我的照片会被保存或上传吗？",
+    a6: "不会。照片只来自相机，在你的 iPhone 上检查，不保存，也不上传。",
+    q7: "Apple Watch 能做什么？",
+    a7: "显示你的下一个闹钟。使用 Pro，还能看到惊喜预览和早晨的进度。任务在 iPhone 上完成，闹钟也在 iPhone 上响。",
+    q8: "需要什么设备？",
+    a8: "运行 iOS 26 或更高版本的 iPhone。App 支持简体中文、英语、德语、西班牙语、法语、俄语和日语。",
+    altIcon: "{b} App 图标：一个带对勾的幻彩闹钟",
+    ctaTitle: "明天，你会起来。", ctaLead: "前 3 个早晨可体验全部功能，之后可继续免费使用，或一次性解锁 Pro。无订阅。",
+    footPrivacy: "隐私", footImprint: "法律声明", toTop: "回到顶部",
+    legal: "{b} by softriot studios。Apple、iPhone、Apple Watch 和 App Store 是 Apple Inc. 的商标。"
+  }
+  };
+  Object.keys(more).forEach(function (l) { Object.keys(more[l]).forEach(function (k) { more[l][k] = more[l][k].replace(/\{b\}/g, BRAND); }); });
+  var LANGS = ["de", "en", "es", "fr", "ru", "ja", "zh-Hans"];
   var de = { _title: document.title, _desc: document.querySelector('meta[name="description"]').content };
   var texts = document.querySelectorAll("[data-i18n]"), attrs = document.querySelectorAll("[data-i18n-attr]"), imgs = document.querySelectorAll("img[data-src-en]");
   texts.forEach(function (el) { var k = el.getAttribute("data-i18n"); if (!(k in de)) de[k] = el.innerHTML; });
   attrs.forEach(function (el) { el.getAttribute("data-i18n-attr").split(";").forEach(function (p) { var a = p.split(":"); if (!(a[1] in de)) de[a[1]] = el.getAttribute(a[0]); }); });
 
   function apply(lang) {
-    var d = lang === "en" ? en : de;
+    var d = lang === "de" ? de : lang === "en" ? en : more[lang];
     document.documentElement.lang = lang;
     document.title = d._title;
     document.querySelector('meta[name="description"]').content = d._desc;
-    texts.forEach(function (el) { var k = el.getAttribute("data-i18n"); if (d[k] != null) el.innerHTML = d[k]; });
-    attrs.forEach(function (el) { el.getAttribute("data-i18n-attr").split(";").forEach(function (p) { var a = p.split(":"); if (d[a[1]] != null) el.setAttribute(a[0], d[a[1]]); }); });
-    imgs.forEach(function (im) { var s = im.getAttribute("data-src-" + lang); if (s && im.getAttribute("src") !== s) im.setAttribute("src", s); });
-    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+    // A key missing in a newer language falls back to English.
+    function t(k) { return d[k] != null ? d[k] : en[k]; }
+    texts.forEach(function (el) { var k = el.getAttribute("data-i18n"); if (t(k) != null) el.innerHTML = t(k); });
+    attrs.forEach(function (el) { el.getAttribute("data-i18n-attr").split(";").forEach(function (p) { var a = p.split(":"); if (t(a[1]) != null) el.setAttribute(a[0], t(a[1])); }); });
+    // Screenshots exist in German and English; the other languages show the English ones.
+    imgs.forEach(function (im) { var s = im.getAttribute("data-src-" + lang) || im.getAttribute("data-src-en"); if (s && im.getAttribute("src") !== s) im.setAttribute("src", s); });
+    if (select) select.value = lang;
   }
   // The emergency-stop link in the missions section opens its FAQ entry.
   document.addEventListener("click", function (e) {
     var l = e.target.closest ? e.target.closest('a[href="#faq-notfall"]') : null;
     if (l) document.getElementById("faq-notfall").open = true;
   });
-  var q = /[?&]lang=(de|en)/.exec(location.search), stored = null;
-  try { stored = localStorage.getItem("glowriot.lang"); } catch (e) {}
-  var start = q ? q[1] : (stored === "en" || stored === "de") ? stored : "de";
+  var select = document.getElementById("lang-select");
+  var q = /[?&]lang=([A-Za-z-]+)/.exec(location.search), stored = null;
+  function known(l) { if (!l) return null; if (/^zh/i.test(l)) return "zh-Hans"; l = l.toLowerCase().slice(0, 2); return LANGS.indexOf(l) >= 0 ? l : null; }
+  try { stored = localStorage.getItem("upglow.lang"); } catch (e) {}
+  var start = known(q && q[1]) || known(stored) || "de";
   if (start !== "de") apply(start);
-  document.querySelectorAll(".lang button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      var l = b.getAttribute("data-lang"); apply(l);
-      try { localStorage.setItem("glowriot.lang", l); } catch (e) {}
-    });
+  if (select) select.addEventListener("change", function () {
+    var l = known(select.value) || "de"; apply(l);
+    try { localStorage.setItem("upglow.lang", l); } catch (e) {}
   });
 })();
 </script>
