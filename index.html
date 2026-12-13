@@ -1,3 +1,744 @@
-<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Glowriot</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0d0d12;color:#f2f2f5;font:18px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;text-align:center}h1{font-size:3rem;margin:0;background:linear-gradient(90deg,#54edf5,#8f66ff,#ff5ca8);-webkit-background-clip:text;background-clip:text;color:transparent}p{color:#d9d9d9}a{color:#54edf5}</style></head>
-<body><main><h1>Glowriot</h1><p>Soft glow. Riot mornings.<br>Der Wecker, der erst aus geht, wenn du wach bist. Bald im App Store.</p><p><a href="privacy/">Datenschutz / Privacy</a></p></main></body></html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glowriot – Der Wecker mit Aufgaben. Aus erst, wenn du wach bist.</title>
+<meta name="description" content="Glowriot ist ein Wecker mit Aufgaben für das iPhone. Er geht erst aus, wenn du sie gelöst hast. Riot Mode lost sie jeden Morgen neu aus. Kostenlos starten, Pro einmal kaufen. Kein Abo.">
+<meta name="theme-color" content="#0A0C13">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="Glowriot – Aus erst, wenn du wach bist.">
+<meta property="og:description" content="Der Wecker mit Aufgaben. Einmal zahlen, kein Abo.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="img/icon-180.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<style>
+:root{
+  --night0:#05060A; --night1:#0A0C13; --night2:#11141F;
+  --surface:#1A1D2B; --surface2:#141722;
+  --ink:#F5F6FB; --ink2:#B7BDCD; --ink3:#9AA1B5;
+  --ember:#FF5233; --flare:#FF8F45; --gold:#FFC56E; --blush:#FF5E8E; --dusk:#6B57FF; --tide:#45C9EA;
+  --day0:#FFF4E6; --day1:#FFE2BD; --dayInk:#1C1208; --dayInk2:#5A4632;
+  --line:rgba(255,255,255,.12);
+  --spectrum:linear-gradient(100deg,#45C9EA,#8F66FF,#FF5E8E,#FFC56E);
+  --ui:system-ui,-apple-system,"SF Pro Text","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --round:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --wrap:1120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night1);color:var(--ink);font-family:var(--ui);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--gold);text-underline-offset:3px}
+a:hover{color:#FFD99B}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--ink);color:var(--night1);padding:10px 16px;border-radius:999px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px;color:var(--night1)}
+
+/* Type */
+.display{font-family:var(--ui);font-weight:800;font-stretch:125%;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1.display{font-size:clamp(2.35rem,5.6vw,4.4rem)}
+h2.display{font-size:clamp(1.85rem,3.7vw,3rem)}
+h3{font-size:1.12rem;line-height:1.3;font-weight:650}
+.eyebrow{font-size:.78rem;font-weight:650;font-stretch:125%;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.lead{font-size:clamp(1.06rem,1.5vw,1.22rem);color:var(--ink2);max-width:34em}
+.muted{color:var(--ink2)}
+.small{font-size:.9rem;color:var(--ink3)}
+.num{font-family:var(--round);font-variant-numeric:tabular-nums}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:50;background:rgba(10,12,19,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.site-header .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.lockup{display:inline-flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-family:var(--round);font-weight:800;font-size:1.32rem;letter-spacing:-.025em}
+.lockup:hover{color:var(--ink)}
+.lockup img{width:34px;height:34px;border-radius:8px}
+.holo-o{display:inline-block;width:.56em;height:.56em;border-radius:50%;margin:0 .03em;vertical-align:baseline;background:conic-gradient(from 210deg,#FFC56E,#FF5E8E,#8F66FF,#45C9EA,#5EE0A1,#FFC56E);-webkit-mask:radial-gradient(circle,transparent 44%,#000 46%);mask:radial-gradient(circle,transparent 44%,#000 46%)}
+.nav{margin-left:auto}
+.nav ul{display:flex;gap:4px}
+.nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--ink2);text-decoration:none;font-size:.95rem;font-weight:550;border-radius:999px}
+.nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
+.lang{display:inline-flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid var(--line)}
+.lang button{appearance:none;border:0;background:transparent;color:var(--ink2);font:inherit;font-size:.85rem;font-weight:700;letter-spacing:.04em;min-width:44px;min-height:38px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--night1)}
+@media (max-width:860px){.nav{display:none}.lang{margin-left:auto}}
+
+/* Pills & tags */
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--night1);font-weight:650;font-size:1.06rem;box-shadow:0 0 34px rgba(255,197,110,.3)}
+.pill .dot{width:9px;height:9px;border-radius:50%;background:var(--flare)}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;font-size:.72rem;font-weight:750;letter-spacing:.04em;white-space:nowrap}
+.tag.free{background:rgba(255,197,110,.14);color:var(--gold);border:1px solid rgba(255,197,110,.45)}
+.tag.pro{background:var(--spectrum);color:#12081A}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;isolation:isolate;padding:72px 0 0;background:
+  radial-gradient(60% 50% at 78% 8%,rgba(107,87,255,.42),transparent 70%),
+  radial-gradient(45% 45% at 4% 38%,rgba(255,94,142,.26),transparent 70%),
+  radial-gradient(40% 36% at 100% 60%,rgba(69,201,234,.14),transparent 70%),
+  var(--night1)}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr .88fr;gap:48px;align-items:center}
+.hero-copy{padding-bottom:150px}
+.hero-copy .eyebrow{margin-bottom:18px}
+.hero-copy .lead{margin-top:22px}
+.hero-cta{margin-top:32px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.facts{margin-top:30px;display:flex;flex-wrap:wrap;gap:10px}
+.facts li{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(10,12,19,.6);border:1px solid var(--line);font-size:.92rem;color:var(--ink)}
+.facts svg{width:16px;height:16px;flex:none;color:var(--gold)}
+.hero-phone{position:relative;justify-self:center;padding-bottom:56px}
+.ember{position:absolute;z-index:0;left:50%;bottom:-8%;width:min(1100px,120vw);aspect-ratio:1.6;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,82,51,.5),rgba(255,143,69,.2) 55%,transparent);pointer-events:none}
+.horizon{position:absolute;z-index:1;left:50%;top:calc(100% - 210px);width:max(210vw,1700px);aspect-ratio:1;border-radius:50%;transform:translateX(-50%);background:linear-gradient(#0C0E16,var(--night1) 240px);
+  box-shadow:0 0 0 1.5px #FFE2B4,0 -4px 18px rgba(255,197,110,.7),0 -16px 70px rgba(255,143,69,.42),0 -40px 160px rgba(255,94,142,.26);pointer-events:none}
+.phone{width:min(300px,72vw);aspect-ratio:640/1343;border-radius:17.5%/8.4%;overflow:hidden;background:#15171F;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08)}
+.phone img{width:100%;height:100%;object-fit:cover}
+@media (max-width:860px){
+  .hero{padding-top:44px}
+  .hero .wrap{grid-template-columns:1fr;gap:40px}
+  .hero-copy{padding-bottom:0}
+  .horizon{top:calc(100% - 200px)}
+}
+@keyframes rise{from{transform:translate(-50%,150px);opacity:.2}to{transform:translate(-50%,0);opacity:1}}
+@keyframes fadeUp{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .horizon{animation:rise 1.1s cubic-bezier(.2,.8,.2,1) both}
+  .hero-copy>*{animation:fadeUp .7s .15s ease-out both}
+  .hero-phone{animation:fadeUp .8s .3s ease-out both}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Sections */
+.section{padding:104px 0;position:relative}
+
+.section-head{max-width:46rem;margin-bottom:48px}
+.section-head .eyebrow{margin-bottom:14px}
+.section-head .lead{margin-top:18px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.split .visual{display:flex;justify-content:center}
+.split.flip .visual{order:-1}
+@media (max-width:860px){.section{padding:72px 0}.split{grid-template-columns:1fr;gap:40px}.split.flip .visual{order:0}}
+.card{background:var(--surface);border-radius:24px;padding:24px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+
+/* Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+.steps li{counter-increment:s;position:relative}
+.steps .card{height:100%}
+.steps .time{font-family:var(--round);font-size:2.1rem;font-weight:300;letter-spacing:-.03em;color:var(--ink);line-height:1}
+.steps .when{display:block;margin:10px 0 14px;font-size:.78rem;font-weight:650;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.steps p{color:var(--ink2);margin-top:8px}
+.bar{display:flex;gap:6px;margin-top:20px}
+.bar i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.14)}
+.bar i.on{background:var(--gold)}
+@media (max-width:860px){.steps{grid-template-columns:1fr}}
+
+/* Riot */
+.riot{background:radial-gradient(50% 60% at 85% 20%,rgba(143,102,255,.2),transparent 70%),radial-gradient(40% 50% at 0% 80%,rgba(255,94,142,.14),transparent 70%)}
+.riot-chip{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 13px;border-radius:999px;background:var(--spectrum);color:#12081A;font-weight:750;font-size:.86rem;margin-bottom:16px}
+.bars{display:inline-flex;align-items:flex-end;gap:2.5px;height:13px}
+.bars i{width:3.5px;border-radius:1.5px;background:currentColor;opacity:.28}
+.bars i:nth-child(1){height:6px}.bars i:nth-child(2){height:9.5px}.bars i:nth-child(3){height:13px}
+.bars i.on{opacity:1}
+.levels{margin-top:30px;display:grid;gap:10px}
+.levels li{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:14px 18px;background:var(--surface);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.levels .bars{color:var(--gold)}
+.levels strong{display:block;font-weight:650}
+.levels span.d{color:var(--ink2);font-size:.95rem}
+.note{margin-top:20px;color:var(--ink2)}
+
+/* Missions */
+.groups{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.group h3{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.group .ico{width:38px;height:38px;border-radius:11px;background:rgba(255,197,110,.13);color:var(--gold);display:grid;place-items:center;flex:none}
+.group .ico svg{width:20px;height:20px}
+.group .count{color:var(--ink3);font-size:.9rem;margin-bottom:10px}
+.group li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.legend{margin-top:26px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.legend .card{display:flex;gap:14px;align-items:flex-start;padding:20px 22px}
+.legend p{color:var(--ink2)}
+.legend .tag{margin-top:3px}
+@media (max-width:860px){.groups,.legend{grid-template-columns:1fr}}
+
+/* Snooze */
+.rules{margin-top:28px;display:grid;gap:14px}
+.rules li{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start}
+.rules .n{font-family:var(--round);font-weight:500;font-size:1.35rem;color:var(--gold);min-width:4.6ch;line-height:1.25}
+.rules p{color:var(--ink2)}
+.rules strong{color:var(--ink);font-weight:650}
+
+/* Sunbreak */
+.sunbreak{background:radial-gradient(60% 70% at 20% 0%,#fff,transparent 70%),radial-gradient(50% 60% at 100% 100%,rgba(255,94,142,.3),transparent 70%),linear-gradient(160deg,var(--day0),var(--day1));color:var(--dayInk);border-radius:40px;padding:72px 64px;overflow:hidden}
+.sunbreak .eyebrow{color:#7A4A0F}
+.sunbreak .lead,.sunbreak p{color:var(--dayInk2)}
+.sunbreak .phone{box-shadow:0 30px 70px rgba(120,70,20,.35)}
+.sunbreak ul{margin-top:24px;display:grid;gap:10px}
+.sunbreak li{display:flex;gap:10px;align-items:flex-start;color:var(--dayInk);font-weight:550}
+.sunbreak li svg{width:20px;height:20px;flex:none;margin-top:3px}
+@media (max-width:860px){.sunbreak{padding:44px 24px;border-radius:30px}}
+
+/* Pricing */
+.price-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px;align-items:start}
+.price-card{padding:32px;border-radius:30px;background:radial-gradient(90% 70% at 0% 100%,rgba(255,143,69,.28),transparent 70%),var(--surface);position:relative}
+.price-card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:var(--spectrum);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.price{font-family:var(--round);font-size:clamp(3rem,6vw,4.2rem);font-weight:300;letter-spacing:-.035em;line-height:1;margin:18px 0 6px}
+.price-card .once{font-weight:650;font-size:1.1rem}
+.price-card .launch{margin-top:14px;color:var(--gold);font-weight:600}
+.price-card ul{margin-top:22px;display:grid;gap:9px;color:var(--ink2)}
+.price-card li{display:flex;gap:10px}
+.price-card li svg{width:18px;height:18px;flex:none;margin-top:4px;color:var(--gold)}
+.table-wrap{padding:8px 24px 14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.98rem}
+caption{text-align:left;padding:16px 0 6px;color:var(--ink3);font-size:.9rem}
+th,td{text-align:left;padding:13px 10px 13px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);font-weight:650}
+thead th.pro{color:var(--gold)}
+tbody th{font-weight:500;color:var(--ink2);width:40%}
+td.pro{color:var(--gold);font-weight:650}
+.ck{width:18px;height:18px;vertical-align:-3px}
+@media (max-width:860px){.price-grid{grid-template-columns:1fr}.table-wrap{padding:4px 16px 10px}table{font-size:.92rem}}
+
+/* Privacy */
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.trio p{color:var(--ink2);margin-top:8px}
+.trio .ico{width:44px;height:44px;border-radius:13px;background:rgba(255,197,110,.13);color:var(--gold);display:grid;place-items:center;margin-bottom:16px}
+.trio .ico svg{width:22px;height:22px}
+@media (max-width:860px){.trio{grid-template-columns:1fr}}
+
+/* Watch */
+.watch{position:relative;width:230px;padding:54px 0}
+.watch::before,.watch::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:150px;height:74px;background:#1B1D25}
+.watch::before{top:0;border-radius:34px 34px 0 0}
+.watch::after{bottom:0;border-radius:0 0 34px 34px}
+.watch-body{position:relative;z-index:1;border-radius:58px;background:linear-gradient(150deg,#3A3C46,#1C1D24);padding:15px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.watch-body::after{content:"";position:absolute;right:-8px;top:34%;width:9px;height:40px;border-radius:4px;background:#3F414B}
+.watch-screen{border-radius:44px;background:radial-gradient(80% 50% at 50% 110%,rgba(255,143,69,.4),transparent 70%),#000;aspect-ratio:416/496;padding:20px 20px 16px;display:flex;flex-direction:column}
+.watch-screen .top{display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:600}
+.watch-screen .top img{width:20px;height:20px;border-radius:5px}
+.watch-screen .eyebrow{margin-top:14px;font-size:.62rem}
+.watch-screen .t{font-family:var(--round);font-size:3.2rem;font-weight:300;letter-spacing:-.04em;line-height:1.05}
+.watch-screen .l{font-weight:650;font-size:.92rem}
+.watch-screen .mi{display:flex;gap:7px;margin-top:auto}
+.watch-screen .mi i{width:32px;height:32px;border-radius:10px;background:rgba(255,197,110,.16);border:1px solid rgba(255,197,110,.4);display:grid;place-items:center;color:var(--gold)}
+.watch-screen .mi svg{width:16px;height:16px}
+.wlist{margin-top:26px;display:grid;gap:10px}
+.wlist li{display:flex;gap:12px;align-items:center;padding:14px 18px;background:var(--surface);border-radius:18px;justify-content:space-between}
+
+/* FAQ */
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 4px;font-weight:650;font-size:1.08rem;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";flex:none;width:11px;height:11px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.faq details p{padding:0 4px 22px;color:var(--ink2);max-width:44em}
+
+/* CTA */
+.cta{position:relative;overflow:hidden;isolation:isolate;text-align:center;padding:110px 0 190px;background:radial-gradient(50% 60% at 50% 0%,rgba(107,87,255,.3),transparent 70%)}
+.cta .wrap{position:relative;z-index:2}
+.cta img{width:96px;height:96px;border-radius:22px;margin:0 auto 26px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.cta .lead{margin:16px auto 30px}
+.cta .horizon{top:calc(100% - 120px);animation:none}
+.cta .ember{bottom:-30%}
+
+/* Footer */
+.site-footer{background:var(--night0);padding:36px 0 44px;color:var(--ink3);font-size:.93rem}
+.site-footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+.site-footer ul{display:flex;flex-wrap:wrap;gap:4px 8px}
+.site-footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--ink2)}
+.site-footer .legal{flex-basis:100%;font-size:.82rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Zum Inhalt springen</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="lockup" href="#top" aria-label="Glowriot">
+      <img src="img/icon-256.webp" width="34" height="34" alt="">
+      <span aria-hidden="true">gl<span class="holo-o"></span>wriot</span>
+    </a>
+    <nav class="nav" aria-label="Hauptnavigation" data-i18n-attr="aria-label:navMain">
+      <ul>
+        <li><a href="#riot" data-i18n="navRiot">Riot Mode</a></li>
+        <li><a href="#aufgaben" data-i18n="navMissions">Aufgaben</a></li>
+        <li><a href="#preis" data-i18n="navPrice">Preis</a></li>
+        <li><a href="#datenschutz" data-i18n="navPrivacy">Datenschutz</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="lang" role="group" aria-label="Sprache" data-i18n-attr="aria-label:langLabel">
+      <button type="button" data-lang="de" aria-pressed="true" lang="de"><span aria-hidden="true">DE</span><span class="sr-only">Deutsch</span></button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en"><span aria-hidden="true">EN</span><span class="sr-only">English</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <div class="ember" aria-hidden="true"></div>
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="hero-copy">
+      <p class="eyebrow" data-i18n="heroEyebrow">Der Wecker mit Aufgaben · für iPhone</p>
+      <h1 class="display" id="hero-title" data-i18n="heroTitle">Aus erst, wenn du wach bist.</h1>
+      <p class="lead" data-i18n="heroLead">Glowriot geht erst aus, wenn du deine Aufgaben gelöst hast: rechnen, Kniebeugen, ein Foto von deinem Kaffee. Bis du fertig bist, bist du wach.</p>
+      <div class="hero-cta">
+        <span class="pill"><span class="dot" aria-hidden="true"></span><span data-i18n="soon">Bald im App Store</span></span>
+        <span class="small" data-i18n="heroSub">Kostenlos starten. Pro einmal kaufen.</span>
+      </div>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="fact1">Klingelt auch im Stumm-Modus</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="fact2">19 Aufgaben</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="fact3">Kein Konto, kein Abo</span></li>
+      </ul>
+    </div>
+    <figure class="hero-phone">
+      <div class="phone">
+        <img src="img/ringing-de.webp" width="640" height="1343" fetchpriority="high"
+             data-src-de="img/ringing-de.webp" data-src-en="img/ringing-en.webp" data-i18n-attr="alt:altRinging"
+             alt="Glowriot beim Klingeln um 06:30: „3 Aufgaben, dann Ruhe.“ Darunter Rechnen, Barcode und Kniebeugen, der Knopf „Los geht's“ und Schlummern 5 Minuten, noch 2.">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section tight" id="so-gehts" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="howEyebrow">So läuft dein Morgen</p>
+      <h2 class="display" id="how-title" data-i18n="howTitle">Je wacher du bist, desto heller wird es.</h2>
+      <p class="lead" data-i18n="howLead">Du stellst die Regeln am Abend. Am Morgen hält sich Glowriot daran, auch wenn du es dir anders überlegst.</p>
+    </div>
+    <ol class="steps">
+      <li><div class="card">
+        <span class="time num">22:18</span><span class="when" data-i18n="how1When">Am Abend</span>
+        <h3 data-i18n="how1Title">Du wählst deinen Beweis.</h3>
+        <p data-i18n="how1Text">Such dir Aufgaben aus oder lass Riot Mode würfeln. Leg fest, wie oft du schlummern darfst.</p>
+        <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+      </div></li>
+      <li><div class="card">
+        <span class="time num">06:30</span><span class="when" data-i18n="how2When">Es klingelt</span>
+        <h3 data-i18n="how2Title">Aufgaben statt Wegdrücken.</h3>
+        <p data-i18n="how2Text">Auch im Stumm-Modus und im Fokus. Mit jeder gelösten Aufgabe steigt der Horizont. Verlässt du die App, kommt er wieder.</p>
+        <div class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></div>
+      </div></li>
+      <li><div class="card">
+        <span class="time num">06:34</span><span class="when" data-i18n="how3When">Gelöst</span>
+        <h3 data-i18n="how3Title">Sofort Ruhe.</h3>
+        <p data-i18n="how3Text">Mit der letzten richtigen Antwort ist der Ton aus, und der Bildschirm wird hell. Guten Morgen.</p>
+        <div class="bar" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section riot" id="riot" aria-labelledby="riot-title">
+  <div class="wrap split">
+    <div>
+      <span class="riot-chip">Riot Mode <span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+      <h2 class="display" id="riot-title" data-i18n="riotTitle">Dein Morgen. Ausgelost.</h2>
+      <p class="lead" style="margin-top:18px" data-i18n="riotLead">Lass den Wecker entscheiden. Riot Mode zieht beim Klingeln zufällig aus den Aufgaben, die du erlaubst. Was drankommt, siehst du erst, wenn es klingelt.</p>
+      <ul class="levels">
+        <li><span class="bars" aria-hidden="true"><i class="on"></i><i></i><i></i></span>
+          <span><strong data-i18n="lvl1">Sanft</strong><span class="d" data-i18n="lvl1d">1 leichte Aufgabe</span></span>
+          <span class="tag free" data-i18n="tagFree">Gratis</span></li>
+        <li><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>
+          <span><strong>Normal</strong><span class="d" data-i18n="lvl2d">2 Aufgaben, mittel</span></span>
+          <span class="tag pro">Pro</span></li>
+        <li><span class="bars" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></span>
+          <span><strong>Riot</strong><span class="d" data-i18n="lvl3d">3 Aufgaben, die härteren Varianten</span></span>
+          <span class="tag pro">Pro</span></li>
+      </ul>
+      <p class="note" data-i18n="riotNote">Gezogen wird nur, was du erlaubt und eingerichtet hast. Nie die Aufgaben von gestern.</p>
+    </div>
+    <figure class="visual">
+      <div class="phone">
+        <img src="img/riot-de.webp" width="640" height="1343" loading="lazy" decoding="async"
+             data-src-de="img/riot-de.webp" data-src-en="img/riot-en.webp" data-i18n-attr="alt:altRiot"
+             alt="Riot Mode um 07:15: „Heute dran:“ mit drei gezogenen Karten: 24 Kniebeugen, Laut vorlesen, Kaffee-Foto.">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="aufgaben" aria-labelledby="missions-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="misEyebrow">19 Aufgaben</p>
+      <h2 class="display" id="missions-title" data-i18n="misTitle">Für Kopf &amp; Körper.</h2>
+      <p class="lead" data-i18n="misLead">Sieben Aufgaben sind kostenlos, ohne Zeitlimit. Glowriot Pro schaltet alle 19 frei.</p>
+    </div>
+    <div class="groups">
+      <div class="card group">
+        <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 7h6M8 4v6M14 7h5M5 17h6M14.5 14.5l4 4M18.5 14.5l-4 4"/></svg></span><span data-i18n="g1">Kopf</span></h3>
+        <p class="count" data-i18n="g1c">6 Aufgaben</p>
+        <ul>
+          <li><span data-i18n="m1">Rechnen</span><span class="tag free" data-i18n="tagFree">Gratis</span></li>
+          <li><span data-i18n="m2">Gedächtnis</span><span class="tag free" data-i18n="tagFree">Gratis</span></li>
+          <li><span data-i18n="m3">Abtippen</span><span class="tag free" data-i18n="tagFree">Gratis</span></li>
+          <li><span data-i18n="m4">Farbwort-Test</span><span class="tag free" data-i18n="tagFree">Gratis</span></li>
+          <li><span data-i18n="m5">Schiebepuzzle</span><span class="tag free" data-i18n="tagFree">Gratis</span></li>
+          <li><span data-i18n="m6">Laut vorlesen</span><span class="tag pro">Pro</span></li>
+        </ul>
+      </div>
+      <div class="card group">
+        <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M6 10h12M12 8v6M12 14l-3 6M12 14l3 6"/></svg></span><span data-i18n="g2">Bewegung</span></h3>
+        <p class="count" data-i18n="g2c">5 Aufgaben · die Körpererkennung zählt mit</p>
+        <ul>
+          <li><span data-i18n="m7">Schütteln</span><span class="tag free" data-i18n="tagFree">Gratis</span></li>
+          <li><span data-i18n="m8">Schritte gehen</span><span class="tag free" data-i18n="tagFree">Gratis</span></li>
+          <li><span data-i18n="m9">Kniebeugen oder Hampelmänner</span><span class="tag pro">Pro</span></li>
+          <li><span data-i18n="m10">Dehnen</span><span class="tag pro">Pro</span></li>
+          <li><span data-i18n="m11">Tanzen</span><span class="tag pro">Pro</span></li>
+        </ul>
+      </div>
+      <div class="card group">
+        <h3><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span><span data-i18n="g3">Foto &amp; Scan</span></h3>
+        <p class="count" data-i18n="g3c">8 Aufgaben · nur aus der Kamera</p>
+        <ul>
+          <li><span data-i18n="m12">Kaffee</span><span class="tag pro">Pro</span></li>
+          <li><span data-i18n="m13">Glas Wasser</span><span class="tag pro">Pro</span></li>
+          <li><span data-i18n="m14">Frühstück</span><span class="tag pro">Pro</span></li>
+          <li><span data-i18n="m15">Blick nach draußen</span><span class="tag pro">Pro</span></li>
+          <li><span data-i18n="m16">Gemachtes Bett</span><span class="tag pro">Pro</span></li>
+          <li><span data-i18n="m17">Zähneputzen</span><span class="tag pro">Pro</span></li>
+          <li><span data-i18n="m18">Licht an</span><span class="tag pro">Pro</span></li>
+          <li><span data-i18n="m19">Dein registrierter Barcode</span><span class="tag pro">Pro</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legend">
+      <div class="card"><span class="tag free" data-i18n="tagFree">Gratis</span><p data-i18n="legFree">1 Aufgabe pro Wecker. Die ersten 3 Morgen ist alles freigeschaltet, damit du alles ausprobieren kannst.</p></div>
+      <div class="card"><span class="tag pro">Pro</span><p data-i18n="legPro">Bis zu 3 Aufgaben pro Wecker, in deiner Reihenfolge. Zum Beispiel: rechnen, Barcode im Bad scannen, 15 Kniebeugen.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="schlummern" aria-labelledby="snooze-title">
+  <div class="wrap split flip">
+    <div>
+      <p class="eyebrow" style="margin-bottom:14px" data-i18n="snEyebrow">Faires Schlummern</p>
+      <h2 class="display" id="snooze-title" data-i18n="snTitle">Schlummern mit Grenzen.</h2>
+      <p class="lead" style="margin-top:18px" data-i18n="snLead">Fünf Minuten mehr sind in Ordnung. Zwei Stunden nicht. Du entscheidest das abends, wenn du noch klar denkst.</p>
+      <ul class="rules">
+        <li><span class="n num">0–5×</span><p><strong data-i18n="sn1a">Runden, die du festlegst.</strong> <span data-i18n="sn1b">Mit 1 bis 30 Minuten Abstand. Wie viele noch übrig sind, steht immer dabei.</span></p></li>
+        <li><span class="n num">0 ×</span><p><strong data-i18n="sn2a">Alle verbraucht?</strong> <span data-i18n="sn2b">Dann helfen nur noch die Aufgaben.</span></p></li>
+        <li><span class="n num">✓</span><p><strong data-i18n="sn3a">Gelöst bleibt gelöst.</strong> <span data-i18n="sn3b">Nach dem Schlummern geht es mit den Aufgaben weiter, nicht von vorn.</span></p></li>
+      </ul>
+    </div>
+    <figure class="visual">
+      <div class="phone">
+        <img src="img/snooze-de.webp" width="640" height="1343" loading="lazy" decoding="async"
+             data-src-de="img/snooze-de.webp" data-src-en="img/snooze-en.webp" data-i18n-attr="alt:altSnooze"
+             alt="Schlummer-Bildschirm: goldener Ring mit Countdown 4:12, „klingelt wieder um 06:40“, 1 von 2 Runden verbraucht.">
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="sunbreak" aria-labelledby="sun-title" style="padding-top:24px">
+  <div class="wrap">
+    <div class="sunbreak split">
+      <div>
+        <p class="eyebrow" style="margin-bottom:14px">Sunbreak</p>
+        <h2 class="display" id="sun-title" data-i18n="sunTitle">Guten Morgen. Diesmal wirklich.</h2>
+        <p class="lead" style="margin-top:18px" data-i18n="sunLead">Ist die letzte Aufgabe gelöst, ist der Ton sofort aus, und der Bildschirm wird hell. Die Ruhe ist die Belohnung.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="sun1">Kein Konfetti, kein Extra-Tippen.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="sun2">Du siehst, wann du auf warst und wie lange es gedauert hat.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="sun3">Wer mag, teilt seinen Morgen als Karte. Ohne Namen, ohne Datum.</span></li>
+        </ul>
+      </div>
+      <figure class="visual">
+        <div class="phone">
+          <img src="img/sunbreak-de.webp" width="640" height="1343" loading="lazy" decoding="async"
+               data-src-de="img/sunbreak-de.webp" data-src-en="img/sunbreak-en.webp" data-i18n-attr="alt:altSun"
+               alt="Heller Bildschirm nach der letzten Aufgabe: eine Sonne mit Häkchen, „Gelöst · Wecker aus“ und „Guten Morgen.“">
+        </div>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="preis" aria-labelledby="price-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Glowriot Pro</p>
+      <h2 class="display" id="price-title" data-i18n="prTitle">Einmal zahlen. Kein Abo.</h2>
+      <p class="lead" data-i18n="prLead">Glowriot bleibt kostenlos nutzbar. Pro schaltet den Rest frei, mit einem einzigen Kauf.</p>
+    </div>
+    <div class="price-grid">
+      <div class="price-card">
+        <span class="tag pro">Pro</span>
+        <p class="price num" data-i18n="prPrice">14,99 €</p>
+        <p class="once" data-i18n="prOnce">Einmalig. Für immer.</p>
+        <p class="launch" data-i18n="prLaunch">Launchpreis bis 7. Februar 2027, danach 19,99 €.</p>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="pr1">Erst testen: Die ersten 3 Morgen ist alles freigeschaltet.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="pr2">Mit Familienfreigabe.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i18n="pr3">Keine Werbung, in keiner Version.</span></li>
+        </ul>
+      </div>
+      <div class="card table-wrap" tabindex="0" role="region" aria-labelledby="tbl-cap">
+        <table>
+          <caption id="tbl-cap" data-i18n="tCap">Kostenlos und Glowriot Pro im Vergleich</caption>
+          <thead><tr><td></td><th scope="col" data-i18n="tFree">Gratis</th><th scope="col" class="pro">Pro</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="t1">Wecker</th><td data-i18n="t1a">beliebig viele</td><td class="pro" data-i18n="t1a">beliebig viele</td></tr>
+            <tr><th scope="row" data-i18n="t2">Klingelt im Stumm-Modus und Fokus</th><td data-i18n="yes">Ja</td><td class="pro" data-i18n="yes">Ja</td></tr>
+            <tr><th scope="row" data-i18n="t3">Schlummer-Grenzen</th><td data-i18n="yes">Ja</td><td class="pro" data-i18n="yes">Ja</td></tr>
+            <tr><th scope="row" data-i18n="t4">Aufgaben</th><td data-i18n="t4a">7</td><td class="pro" data-i18n="t4b">alle 19</td></tr>
+            <tr><th scope="row" data-i18n="t5">Aufgaben pro Wecker</th><td>1</td><td class="pro" data-i18n="t5b">bis zu 3</td></tr>
+            <tr><th scope="row">Riot Mode</th><td data-i18n="lvl1">Sanft</td><td class="pro" data-i18n="t6b">Sanft, Normal, Riot</td></tr>
+            <tr><th scope="row">Apple Watch</th><td data-i18n="t7a">nächster Wecker</td><td class="pro" data-i18n="t7b">+ Riot-Vorschau und Fortschritt</td></tr>
+            <tr><th scope="row" data-i18n="t8">Preis</th><td data-i18n="t8a">0 €</td><td class="pro" data-i18n="t8b">14,99 € einmalig</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="datenschutz" aria-labelledby="priv-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow" data-i18n="pvEyebrow">Privat</p>
+      <h2 class="display" id="priv-title" data-i18n="pvTitle">Kein Konto. Kein Tracking.</h2>
+      <p class="lead" data-i18n="pvLead">Ein Wecker muss nicht wissen, wer du bist. Glowriot fragt nicht danach.</p>
+    </div>
+    <div class="trio">
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.5 3.5-5 7-5s6.2 1.5 7 5M4 4l16 16"/></svg></div>
+        <h3 data-i18n="pv1">Kein Konto</h3>
+        <p data-i18n="pv1t">Keine Anmeldung, keine E-Mail-Adresse. Installieren, Wecker stellen, fertig.</p>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.5c0 4.5-3 7.8-7 9.5-4-1.7-7-5-7-9.5V6z"/><path d="M9 12l2.2 2.2L15 10.5"/></svg></div>
+        <h3 data-i18n="pv2">Kein Tracking, keine Werbung</h3>
+        <p data-i18n="pv2t">Keine Analyse-Dienste, keine Werbenetzwerke. Auch diese Seite lädt nichts von fremden Servern.</p>
+      </div>
+      <div class="card">
+        <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></div>
+        <h3 data-i18n="pv3">Geprüft auf deinem iPhone</h3>
+        <p data-i18n="pv3t">Fotos, Bewegungen und Sprache werden auf dem Gerät geprüft. Fotos kommen nur aus der Kamera, werden nicht gespeichert und nicht hochgeladen.</p>
+      </div>
+    </div>
+    <p class="note"><a href="privacy/" data-i18n="pvLink">Zur Datenschutzerklärung</a></p>
+  </div>
+</section>
+
+<section class="section" id="watch" aria-labelledby="watch-title">
+  <div class="wrap split flip">
+    <div>
+      <p class="eyebrow" style="margin-bottom:14px" data-i18n="wEyebrow">Apple Watch · Begleit-App</p>
+      <h2 class="display" id="watch-title" data-i18n="wTitle">Dein nächster Wecker am Arm.</h2>
+      <p class="lead" style="margin-top:18px" data-i18n="wLead">Die Watch-App ist eine einfache Begleit-App. Sie zeigt, wann es morgen klingelt. Gelöst werden die Aufgaben am iPhone.</p>
+      <ul class="wlist">
+        <li><span data-i18n="w1">Nächster Wecker auf einen Blick</span><span class="tag free" data-i18n="tagFree">Gratis</span></li>
+        <li><span data-i18n="w2">Riot-Vorschau und Fortschritt am Morgen</span><span class="tag pro">Pro</span></li>
+      </ul>
+    </div>
+    <div class="visual">
+      <div class="watch" role="img" aria-label="Skizze der Watch-App: Morgen, 06:30, Arbeit, drei Aufgaben-Symbole." data-i18n-attr="aria-label:altWatch">
+        <div class="watch-body"><div class="watch-screen" aria-hidden="true">
+          <div class="top"><img src="img/icon-256.webp" width="20" height="20" alt="" loading="lazy"><span class="num">22:18</span></div>
+          <span class="eyebrow" data-i18n="wTomorrow">Morgen</span>
+          <span class="t num">06:30</span>
+          <span class="l" data-i18n="wWork">Arbeit</span>
+          <div class="mi">
+            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 7h6M8 4v6M14 7h5M5 17h6M14.5 14.5l4 4M18.5 14.5l-4 4"/></svg></i>
+            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 6v12M9 8v8M12 8v8M15 8v8M19 6v12"/></svg></i>
+            <i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="2"/><path d="M6 10h12M12 8v6M12 14l-3 6M12 14l3 6"/></svg></i>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">FAQ</p>
+      <h2 class="display" id="faq-title" data-i18n="faqTitle">Gut zu wissen.</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary data-i18n="q1">Klingelt Glowriot auch, wenn mein iPhone stumm ist?</summary>
+        <p data-i18n="a1">Ja. Glowriot nutzt die Wecker-Funktion von iOS (AlarmKit). Er klingelt auch, wenn dein iPhone stumm ist oder ein Fokus läuft.</p>
+      </details>
+      <details>
+        <summary data-i18n="q2">Was passiert, wenn ich die App einfach verlasse?</summary>
+        <p data-i18n="a2">Verlässt du die App, kommt er wieder. Ruhe ist erst, wenn die Aufgaben gelöst sind.</p>
+      </details>
+      <details>
+        <summary data-i18n="q3">Und wenn ich wirklich nicht kann?</summary>
+        <p data-i18n="a3">Dafür gibt es das Notfall-Aus: Knopf gedrückt halten und einen kurzen Satz abtippen. Das ist absichtlich unbequem und zählt nicht als geschaffter Morgen. Ausschalten kannst du ihn. Weiterschlafen nicht.</p>
+      </details>
+      <details>
+        <summary data-i18n="q4">Was kostet Glowriot?</summary>
+        <p data-i18n="a4">Der Download ist kostenlos, und die kostenlose Version hat kein Zeitlimit. Glowriot Pro kostet einmalig 14,99 € (Launchpreis bis 7. Februar 2027, danach 19,99 €). Es gibt kein Abo.</p>
+      </details>
+      <details>
+        <summary data-i18n="q5">Was ist in der kostenlosen Version drin?</summary>
+        <p data-i18n="a5">Beliebig viele Wecker, Schlummer-Grenzen, 7 Aufgaben (Rechnen, Gedächtnis, Abtippen, Farbwort-Test, Schiebepuzzle, Schütteln, Schritte), 1 Aufgabe pro Wecker und Riot Mode in der Stufe Sanft. Die ersten 3 Morgen ist außerdem alles freigeschaltet.</p>
+      </details>
+      <details>
+        <summary data-i18n="q6">Werden meine Fotos gespeichert oder hochgeladen?</summary>
+        <p data-i18n="a6">Nein. Fotos kommen nur aus der Kamera, werden auf deinem iPhone geprüft und danach weder gespeichert noch hochgeladen.</p>
+      </details>
+      <details>
+        <summary data-i18n="q7">Was kann die Apple Watch?</summary>
+        <p data-i18n="a7">Sie zeigt deinen nächsten Wecker. Mit Pro auch die Riot-Vorschau und deinen Fortschritt am Morgen. Die Aufgaben löst du am iPhone, und der Wecker selbst klingelt dort.</p>
+      </details>
+      <details>
+        <summary data-i18n="q8">Was brauche ich dafür?</summary>
+        <p data-i18n="a8">Ein iPhone mit iOS 26 oder neuer. Die App gibt es auf Deutsch und Englisch.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="bald" aria-labelledby="cta-title">
+  <div class="ember" aria-hidden="true"></div>
+  <div class="horizon" aria-hidden="true"></div>
+  <div class="wrap">
+    <img src="img/icon-256.webp" width="96" height="96" loading="lazy" alt="Glowriot App-Icon: ein schillernder Wecker mit Häkchen" data-i18n-attr="alt:altIcon">
+    <p class="eyebrow" style="margin-bottom:14px">Soft glow. Riot mornings.</p>
+    <h2 class="display" id="cta-title" data-i18n="ctaTitle">Morgen stehst du auf.</h2>
+    <p class="lead" data-i18n="ctaLead">Kostenlos starten, Pro einmal kaufen. Kein Konto, kein Abo.</p>
+    <span class="pill"><span class="dot" aria-hidden="true"></span><span data-i18n="soon">Bald im App Store</span></span>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© 2026 softriot studios</p>
+    <nav aria-label="Fußzeile" data-i18n-attr="aria-label:navFoot">
+      <ul>
+        <li><a href="privacy/" data-i18n="footPrivacy">Datenschutz</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#top" data-i18n="toTop">Nach oben</a></li>
+      </ul>
+    </nav>
+    <p class="legal" data-i18n="legal">Glowriot by softriot studios. Apple, iPhone, Apple Watch und App Store sind Marken von Apple Inc.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var en = {
+    _title: "Glowriot – The alarm clock with missions. Only stops once you're awake.",
+    _desc: "Glowriot is an alarm clock with missions for iPhone. It only stops once you've solved them. Riot Mode draws new ones every morning. Start free, buy Pro once. No subscription.",
+    skip: "Skip to content", navMain: "Main navigation", navFoot: "Footer", langLabel: "Language",
+    navRiot: "Riot Mode", navMissions: "Missions", navPrice: "Pricing", navPrivacy: "Privacy",
+    heroEyebrow: "The alarm clock with missions · for iPhone",
+    heroTitle: "Only stops once you're awake.",
+    heroLead: "Glowriot only stops once you've solved your missions: some math, a set of squats, a photo of your coffee. By the time you're done, you're awake.",
+    soon: "Coming soon to the App Store", heroSub: "Start free. Buy Pro once.",
+    fact1: "Rings even on silent", fact2: "19 missions", fact3: "No account, no subscription",
+    altRinging: "Glowriot ringing at 06:30: “3 missions, then silence.” Below it math, barcode and squats, the button “Start waking up” and snooze 5 min, 2 left.",
+    howEyebrow: "How your morning goes",
+    howTitle: "The more awake you are, the brighter it gets.",
+    howLead: "You set the rules the night before. In the morning Glowriot sticks to them, even if you change your mind.",
+    how1When: "The night before", how1Title: "You pick your proof.", how1Text: "Choose your missions or let Riot Mode roll the dice. Decide how often you may snooze.",
+    how2When: "It rings", how2Title: "Missions, not a swipe.", how2Text: "Even on silent and in a Focus. Every solved mission raises the horizon. Leave the app and it comes back.",
+    how3When: "Solved", how3Title: "Silence, at once.", how3Text: "With the last correct answer the sound stops and your screen turns to daylight. Good morning.",
+    riotTitle: "Your morning. Randomized.",
+    riotLead: "Let the alarm decide. When it rings, Riot Mode draws at random from the missions you allow. You only find out what's in it when it rings.",
+    lvl1: "Soft", lvl1d: "1 easy mission", lvl2d: "2 missions, medium", lvl3d: "3 missions, the harder versions",
+    tagFree: "Free",
+    riotNote: "It only draws what you've allowed and set up. Never yesterday's missions.",
+    altRiot: "Riot Mode at 07:15: “Today you'll…” with three drawn cards: 24 squats, read aloud, coffee photo.",
+    misEyebrow: "19 missions", misTitle: "For mind &amp; body.",
+    misLead: "Seven missions are free, with no time limit. Glowriot Pro unlocks all 19.",
+    g1: "Mind", g1c: "6 missions", g2: "Movement", g2c: "5 missions · body tracking counts for you", g3: "Photo &amp; scan", g3c: "8 missions · camera only",
+    m1: "Math", m2: "Memory", m3: "Typing", m4: "Color word test", m5: "Sliding puzzle", m6: "Read aloud",
+    m7: "Shake", m8: "Walk steps", m9: "Squats or jumping jacks", m10: "Stretching", m11: "Dancing",
+    m12: "Coffee", m13: "Glass of water", m14: "Breakfast", m15: "View outside", m16: "Made bed", m17: "Brushing teeth", m18: "Lights on", m19: "Your registered barcode",
+    legFree: "1 mission per alarm. Your first 3 mornings have everything unlocked, so you can try it all.",
+    legPro: "Up to 3 missions per alarm, in your own order. For example: math, scan a barcode in the bathroom, 15 squats.",
+    snEyebrow: "Fair snooze", snTitle: "Snooze, with limits.",
+    snLead: "Five more minutes is fine. Two hours isn't. You decide the night before, while you're still thinking straight.",
+    sn1a: "Snoozes you set yourself.", sn1b: "1 to 30 minutes apart. You always see how many are left.",
+    sn2a: "All used up?", sn2b: "Then only the missions help.",
+    sn3a: "Solved stays solved.", sn3b: "After a snooze you carry on with your missions, not from the start.",
+    altSnooze: "Snooze screen: a golden ring with a 4:12 countdown, “rings again at 06:40”, 1 of 2 snoozes used.",
+    sunTitle: "Good morning. For real this time.",
+    sunLead: "Solve the last mission and the sound stops at once while your screen turns to daylight. Silence is the reward.",
+    sun1: "No confetti, no extra tap.", sun2: "You see when you got up and how long it took.", sun3: "Share your morning as a card if you like. No name, no date.",
+    altSun: "Bright screen after the last mission: a sun with a checkmark, “Solved · alarm off” and “Good morning.”",
+    prTitle: "Pay once. No subscription.",
+    prLead: "Glowriot stays free to use. Pro unlocks the rest with a single purchase.",
+    prPrice: "€14.99", prOnce: "Once. Forever.", prLaunch: "Launch price until 7 February 2027, then €19.99.",
+    pr1: "Try it first: your first 3 mornings have everything unlocked.", pr2: "Family Sharing included.", pr3: "No ads, in any version.",
+    tCap: "Free and Glowriot Pro compared", tFree: "Free", yes: "Yes",
+    t1: "Alarms", t1a: "unlimited", t2: "Rings on silent and in a Focus", t3: "Snooze limits",
+    t4: "Missions", t4a: "7", t4b: "all 19", t5: "Missions per alarm", t5b: "up to 3", t6b: "Soft, Normal, Riot",
+    t7a: "next alarm", t7b: "+ Riot preview and progress", t8: "Price", t8a: "€0", t8b: "€14.99 once",
+    pvEyebrow: "Private", pvTitle: "No account. No tracking.",
+    pvLead: "An alarm clock doesn't need to know who you are. Glowriot doesn't ask.",
+    pv1: "No account", pv1t: "No sign-up, no email address. Install it, set an alarm, done.",
+    pv2: "No tracking, no ads", pv2t: "No analytics services, no ad networks. This page doesn't load anything from third-party servers either.",
+    pv3: "Checked on your iPhone", pv3t: "Photos, movement and speech are checked on the device. Photos come only from the camera and are never saved or uploaded.",
+    pvLink: "Read the privacy policy",
+    wEyebrow: "Apple Watch · companion app", wTitle: "Your next alarm, on your wrist.",
+    wLead: "The Watch app is a basic companion. It shows when tomorrow's alarm rings. Missions are solved on your iPhone.",
+    w1: "Your next alarm at a glance", w2: "Riot preview and your progress in the morning",
+    altWatch: "Sketch of the Watch app: tomorrow, 06:30, Work, three mission icons.", wTomorrow: "Tomorrow", wWork: "Work",
+    faqTitle: "Good to know.",
+    q1: "Does Glowriot ring when my iPhone is on silent?",
+    a1: "Yes. Glowriot uses the iOS alarm system (AlarmKit), so it rings even when your iPhone is on silent or a Focus is on.",
+    q2: "What happens if I just leave the app?",
+    a2: "Leave the app and it comes back. It's only quiet once your missions are solved.",
+    q3: "What if I really can't?",
+    a3: "That's what the emergency stop is for: hold the button, then type out a short sentence. It's awkward on purpose and doesn't count as a morning you made it. You can switch it off. You can't keep sleeping.",
+    q4: "What does Glowriot cost?",
+    a4: "The download is free, and the free version has no time limit. Glowriot Pro is a one-time €14.99 (launch price until 7 February 2027, then €19.99). There is no subscription.",
+    q5: "What's in the free version?",
+    a5: "Unlimited alarms, snooze limits, 7 missions (math, memory, typing, color word, sliding puzzle, shake, steps), 1 mission per alarm and Riot Mode on Soft. Your first 3 mornings also have everything unlocked.",
+    q6: "Are my photos saved or uploaded?",
+    a6: "No. Photos come only from the camera, are checked on your iPhone and are never saved or uploaded.",
+    q7: "What does the Apple Watch do?",
+    a7: "It shows your next alarm. With Pro, it also shows the Riot preview and your progress in the morning. You solve missions on your iPhone, and the alarm itself rings there.",
+    q8: "What do I need?",
+    a8: "An iPhone with iOS 26 or later. The app is available in German and English.",
+    altIcon: "Glowriot app icon: an iridescent alarm clock with a checkmark",
+    ctaTitle: "Tomorrow, you get up.", ctaLead: "Start free, buy Pro once. No account, no subscription.",
+    footPrivacy: "Privacy", toTop: "Back to top",
+    legal: "Glowriot by softriot studios. Apple, iPhone, Apple Watch and App Store are trademarks of Apple Inc."
+  };
+  var de = { _title: document.title, _desc: document.querySelector('meta[name="description"]').content };
+  var texts = document.querySelectorAll("[data-i18n]"), attrs = document.querySelectorAll("[data-i18n-attr]"), imgs = document.querySelectorAll("img[data-src-en]");
+  texts.forEach(function (el) { var k = el.getAttribute("data-i18n"); if (!(k in de)) de[k] = el.innerHTML; });
+  attrs.forEach(function (el) { el.getAttribute("data-i18n-attr").split(";").forEach(function (p) { var a = p.split(":"); if (!(a[1] in de)) de[a[1]] = el.getAttribute(a[0]); }); });
+
+  function apply(lang) {
+    var d = lang === "en" ? en : de;
+    document.documentElement.lang = lang;
+    document.title = d._title;
+    document.querySelector('meta[name="description"]').content = d._desc;
+    texts.forEach(function (el) { var k = el.getAttribute("data-i18n"); if (d[k] != null) el.innerHTML = d[k]; });
+    attrs.forEach(function (el) { el.getAttribute("data-i18n-attr").split(";").forEach(function (p) { var a = p.split(":"); if (d[a[1]] != null) el.setAttribute(a[0], d[a[1]]); }); });
+    imgs.forEach(function (im) { var s = im.getAttribute("data-src-" + lang); if (s && im.getAttribute("src") !== s) im.setAttribute("src", s); });
+    document.querySelectorAll(".lang button").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang)); });
+  }
+  var q = /[?&]lang=(de|en)/.exec(location.search), stored = null;
+  try { stored = localStorage.getItem("glowriot.lang"); } catch (e) {}
+  var start = q ? q[1] : (stored === "en" || stored === "de") ? stored : "de";
+  if (start !== "de") apply(start);
+  document.querySelectorAll(".lang button").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var l = b.getAttribute("data-lang"); apply(l);
+      try { localStorage.setItem("glowriot.lang", l); } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+</html>
